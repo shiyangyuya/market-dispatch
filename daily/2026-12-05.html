@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Dispatch · 2026-12-05（今日）</title>
+<style>
+  :root {
+    --bg: #F6F1E9;
+    --paper: #FFFDF9;
+    --tint: #EFE8DC;
+    --tint-hover: #E7DEC9;
+    --ink: #1B1917;
+    --ink-2: #44403C;
+    --ink-3: #78716C;
+    --rule: #DFD7C8;
+    --rule-strong: #1B1917;
+    --accent: #990F3D;
+    --accent-soft: #F9EBF0;
+    --gold: #9A5B06;
+    --gold-bg: #FCF6E8;
+    --gold-border: #D9A441;
+    --ok: #166534;
+    --ok-bg: #EAF5EE;
+    --err: #B91C1C;
+    --err-bg: #FDECEC;
+    --bbg-bg: #141414; --bbg-fg: #FFFFFF;
+    --rtr-bg: #C74F00; --rtr-fg: #FFFFFF;
+    --wsj-bg: #0A5894; --wsj-fg: #FFFFFF;
+    --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #121316;
+    --paper: #191B20;
+    --tint: #23262E;
+    --tint-hover: #2C303A;
+    --ink: #EDE8DF;
+    --ink-2: #BEB7AC;
+    --ink-3: #857F76;
+    --rule: #2D313B;
+    --rule-strong: #C9C0AE;
+    --accent: #E26B8D;
+    --accent-soft: #2D1D24;
+    --gold: #E3AA4F;
+    --gold-bg: #241E14;
+    --gold-border: #8B6523;
+    --ok: #4ADE80;
+    --ok-bg: #14281D;
+    --err: #F87171;
+    --err-bg: #2D1719;
+    --bbg-bg: #363A45; --bbg-fg: #F5F5F5;
+    --rtr-bg: #C74F00; --rtr-fg: #FFFFFF;
+    --wsj-bg: #1B6FB0; --wsj-fg: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 20px 48px; }
+
+  /* ===== Top Edition Bar ===== */
+  .topbar { border-bottom: 1px solid var(--rule); background: var(--paper); transition: background .2s ease; }
+  .topbar-inner {
+    max-width: 1060px; margin: 0 auto; padding: 8px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; font-size: 13px;
+  }
+  .edition-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .edition-label { color: var(--ink-3); font-size: 12px; margin-right: 6px; letter-spacing: .04em; }
+  .ed-tab {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+    border-radius: 3px; text-decoration: none; color: var(--ink-2);
+    border: 1px solid transparent; font-family: var(--mono);
+    font-size: 12.5px; font-variant-numeric: tabular-nums; transition: all .15s;
+  }
+  .ed-tab:hover { background: var(--tint); color: var(--ink); }
+  .ed-tab.active { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .ed-tab .cnt { font-size: 11px; opacity: .72; }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #22C55E;
+    display: inline-block; box-shadow: 0 0 0 2px rgba(34,197,94,.25);
+  }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .archive-link {
+    color: var(--accent); text-decoration: none; font-weight: 600;
+    font-size: 13px; padding: 4px 8px; border-radius: 3px;
+  }
+  .archive-link:hover { background: var(--accent-soft); }
+  .theme-btn {
+    background: transparent; border: 1px solid var(--rule); color: var(--ink-2);
+    padding: 4px 10px; border-radius: 3px; font-size: 12.5px; cursor: pointer; font-family: var(--sans);
+  }
+  .theme-btn:hover { background: var(--tint); color: var(--ink); }
+
+  /* ===== History / Archive Banner ===== */
+  .history-banner {
+    margin-top: 16px; padding: 9px 16px; background: var(--tint); border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 12.5px; color: var(--ink-2);
+  }
+  .history-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .history-banner a:hover { text-decoration: underline; }
+
+  /* ===== Broadsheet Masthead ===== */
+  .masthead { padding: 26px 0 0; text-align: center; }
+  .masthead-kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .24em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px;
+  }
+  .masthead h1 {
+    font-family: var(--serif); font-size: clamp(32px, 4.4vw, 46px);
+    font-weight: 700; letter-spacing: .02em; color: var(--ink); line-height: 1.12;
+  }
+  .dateline {
+    margin-top: 16px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong);
+    padding: 8px 4px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--ink-2);
+  }
+  .dateline-left, .dateline-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .dateline b { color: var(--ink); font-weight: 600; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .batch-toggle {
+    border: 1px solid transparent; padding: 2px 9px; border-radius: 3px;
+    font-size: 12px; cursor: pointer; font-family: var(--sans);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .batch-toggle.ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(22,101,52,.22); }
+  .batch-toggle.bad { background: var(--err-bg); color: var(--err); border-color: rgba(185,28,28,.22); }
+  .batch-toggle:hover { filter: brightness(.96); }
+  .batch-drawer {
+    display: none; background: var(--paper); border-bottom: 1px solid var(--rule);
+    padding: 12px 16px; text-align: left; font-size: 12px; color: var(--ink-2);
+  }
+  .batch-drawer.open { display: block; }
+  .batch-grid {
+    display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .b-chip { padding: 2px 7px; border-radius: 2px; background: var(--ok-bg); color: var(--ok); }
+  .b-chip.bad { background: var(--err-bg); color: var(--err); font-weight: 600; }
+
+  /* ===== Front-Page Lead Briefing ===== */
+  .lead-section {
+    margin-top: 22px; background: var(--paper); border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent); padding: 16px 20px 18px;
+  }
+  .lead-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .lead-header h2 {
+    font-family: var(--serif); font-size: 16px; color: var(--accent);
+    letter-spacing: .04em; display: flex; align-items: center; gap: 6px;
+  }
+  .lead-header .sub { font-size: 12px; color: var(--ink-3); }
+  .lead-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px;
+  }
+  .lead-card {
+    padding: 10px 12px; border: 1px solid var(--rule); background: var(--bg);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .lead-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; }
+  .lead-cat { color: var(--ink-3); font-weight: 600; }
+  .lead-reason {
+    color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold-border);
+    padding: 0 6px; border-radius: 2px; font-size: 11px;
+  }
+  .lead-title-zh {
+    display: block; font-size: 15px; font-weight: 700; line-height: 1.42;
+    color: var(--ink); text-decoration: none;
+  }
+  .lead-title-zh:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .lead-title-en {
+    font-family: var(--serif); font-size: 12.5px; line-height: 1.38;
+    color: var(--ink-3); margin-top: 4px;
+  }
+  .lead-foot {
+    display: flex; align-items: center; justify-content: space-between; font-size: 11.5px;
+    color: var(--ink-3); padding-top: 6px; border-top: 1px dashed var(--rule);
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .lead-foot a { color: var(--accent); text-decoration: none; font-family: var(--sans); font-weight: 500; }
+  .lead-foot a:hover { text-decoration: underline; }
+
+  /* ===== Sticky Reading Controls ===== */
+  .controls-wrap {
+    position: sticky; top: 0; z-index: 40; margin-top: 20px;
+    background: var(--bg); padding: 10px 0 8px; border-bottom: 1px solid var(--rule);
+  }
+  .cat-bar {
+    display: flex; align-items: center; gap: 4px; overflow-x: auto;
+    padding-bottom: 8px; border-bottom: 1px solid var(--rule); scrollbar-width: none;
+  }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    border: none; background: transparent; color: var(--ink-2); font-family: var(--sans);
+    font-size: 13.5px; font-weight: 600; padding: 5px 11px; border-radius: 3px;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+    transition: all .15s;
+  }
+  .cat-btn:hover { background: var(--tint); color: var(--ink); }
+  .cat-btn.active { background: var(--ink); color: var(--paper); }
+  .cat-btn .n { font-family: var(--mono); font-size: 11.5px; font-weight: 500; opacity: .72; }
+
+  .filter-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; padding-top: 8px; font-size: 12.5px;
+  }
+  .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .fg-label { color: var(--ink-3); font-size: 12px; margin-right: 2px; }
+  .pill-btn {
+    background: var(--paper); border: 1px solid var(--rule); color: var(--ink-2);
+    padding: 3px 10px; border-radius: 3px; font-size: 12.5px; cursor: pointer;
+    font-family: var(--sans); display: inline-flex; align-items: center; gap: 5px; transition: all .15s;
+  }
+  .pill-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+  .pill-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .pill-btn.star-only.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .src-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .dot-bbg { background: var(--bbg-bg); }
+  .dot-rtr { background: var(--rtr-bg); }
+  .dot-wsj { background: var(--wsj-bg); }
+  [data-theme="dark"] .dot-bbg { background: #E5E7EB; }
+
+  .seg-switch {
+    display: inline-flex; border: 1px solid var(--rule); border-radius: 3px;
+    overflow: hidden; background: var(--paper);
+  }
+  .seg-switch button {
+    border: none; background: transparent; color: var(--ink-2);
+    padding: 3px 9px; font-size: 12px; cursor: pointer; font-family: var(--sans);
+  }
+  .seg-switch button.active { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .status-right { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: 12px; font-family: var(--mono); }
+  .reset-link {
+    background: none; border: none; color: var(--accent); cursor: pointer;
+    font-size: 12px; font-family: var(--sans); text-decoration: underline; display: none;
+  }
+  .reset-link.show { display: inline; }
+
+  /* ===== Editorial Sections ===== */
+  .sections-list { margin-top: 22px; display: flex; flex-direction: column; gap: 28px; }
+  section.cat-sec { background: var(--paper); border: 1px solid var(--rule); border-top: 2.5px solid var(--rule-strong); }
+  .sec-head {
+    padding: 12px 22px; border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; user-select: none;
+  }
+  .sec-head:hover { background: var(--tint); }
+  .sec-title-wrap { display: flex; align-items: baseline; gap: 10px; }
+  .sec-head h3 { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: .03em; }
+  .sec-en { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .sec-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
+  .sec-body.collapsed { display: none; }
+
+  /* ===== Article Row ===== */
+  article.item { padding: 15px 22px; border-bottom: 1px solid var(--rule); transition: background .12s; }
+  article.item:last-child { border-bottom: none; }
+  article.item:hover { background: rgba(153, 15, 61, .02); }
+  article.item.star { background: var(--gold-bg); border-left: 3.5px solid var(--gold-border); padding-left: 18.5px; }
+  article.item:target { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .item-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 6px;
+  }
+  .meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em;
+    padding: 1px 7px; border-radius: 2px; line-height: 1.5;
+  }
+  .badge.bbg { background: var(--bbg-bg); color: var(--bbg-fg); }
+  .badge.rtr { background: var(--rtr-bg); color: var(--rtr-fg); }
+  .badge.wsj { background: var(--wsj-bg); color: var(--wsj-fg); }
+
+  .star-pill { font-size: 11.5px; font-weight: 700; color: var(--gold); }
+  .why-pill { font-size: 11px; color: var(--gold); border: 1px solid var(--gold-border); padding: 0 6px; border-radius: 2px; }
+  .tag-warn { font-size: 11px; background: var(--err-bg); color: var(--err); padding: 0 6px; border-radius: 2px; font-weight: 600; }
+  .tag-cross { font-size: 11px; background: var(--accent-soft); color: var(--accent); padding: 0 6px; border-radius: 2px; font-weight: 600; }
+  .tag-muted { font-size: 11px; background: var(--tint); color: var(--ink-3); padding: 0 6px; border-radius: 2px; }
+
+  .time-pair {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono);
+    font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--ink-3); white-space: nowrap;
+  }
+  .time-pair .t-pub { color: var(--ink-2); }
+  .time-pair .t-pub b { color: var(--ink); font-weight: 600; }
+  .time-pair .t-sep { opacity: .45; }
+  .time-pair .t-crt { color: var(--ink-3); }
+
+  .title-zh {
+    display: inline-block; font-size: 16.5px; font-weight: 700; line-height: 1.42;
+    color: var(--ink); text-decoration: none;
+  }
+  .title-zh:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .title-zh .ext { font-size: 12.5px; color: var(--ink-3); margin-left: 4px; font-weight: 400; }
+  .title-en {
+    display: block; margin-top: 3px; font-family: var(--serif); font-size: 13.5px;
+    line-height: 1.4; color: var(--ink-3); text-decoration: none;
+  }
+  .title-en:hover { color: var(--ink); text-decoration: underline; }
+  .item.untranslated .title-en { font-size: 16px; font-weight: 600; color: var(--ink); margin-top: 0; }
+
+  .sum-zh { margin-top: 6px; font-size: 14px; line-height: 1.65; color: var(--ink-2); max-width: 82ch; }
+  details.en-sum { margin-top: 6px; max-width: 82ch; }
+  details.en-sum summary {
+    font-size: 12px; color: var(--ink-3); cursor: pointer; user-select: none;
+    list-style: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  details.en-sum summary::-webkit-details-marker { display: none; }
+  details.en-sum summary::before { content: "▸"; font-size: 11px; transition: transform .15s; }
+  details.en-sum[open] summary::before { transform: rotate(90deg); }
+  details.en-sum summary:hover { color: var(--ink); }
+  details.en-sum p {
+    margin-top: 5px; padding-left: 10px; border-left: 2px solid var(--rule);
+    font-family: var(--serif); font-size: 13px; line-height: 1.55; color: var(--ink-3);
+  }
+
+  body.zh-only .title-en,
+  body.zh-only .lead-title-en { display: none; }
+  body.zh-only .item.untranslated .title-en { display: block; }
+
+  .empty-state {
+    display: none; text-align: center; padding: 48px 20px;
+    background: var(--paper); border: 1px solid var(--rule); color: var(--ink-3); font-size: 14px;
+  }
+  .empty-state.show { display: block; }
+
+  /* ===== Footer ===== */
+  footer {
+    margin-top: 36px; padding-top: 16px; border-top: 2px solid var(--rule-strong);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ink-3);
+  }
+  footer a { color: var(--ink-2); text-decoration: none; }
+  footer a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (max-width: 820px) {
+    .lead-grid { grid-template-columns: 1fr; }
+    article.item { padding: 14px 16px; }
+    .sec-head { padding: 11px 16px; }
+    .time-pair { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="版面切换">
+  <div class="topbar-inner">
+    <div class="edition-tabs">
+      <span class="edition-label">近 3 天</span>
+      <a class="ed-tab active" href="../index.html">
+<span class="live-dot" title="今日滚动更新中"></span>今日 12-05 <span class="cnt">16</span>
+      </a>
+      <a class="ed-tab" href="../daily/2026-12-04.html">
+昨日 12-04 <span class="cnt">307</span>
+      </a>
+      <a class="ed-tab" href="../daily/2026-12-03.html">
+前日 12-03 <span class="cnt">252</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a class="archive-link" href="../archive/index.html">历史归档 →</a>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 夜间版</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+
+  <header class="masthead">
+    <div class="masthead-kicker">BLOOMBERG · REUTERS · WSJ</div>
+    <h1>Market Dispatch</h1>
+    <div class="dateline">
+      <div class="dateline-left">
+        <span><b>2026 年 12 月 05 日</b> 星期六</span>
+        <span>时区 <span class="mono">Asia/Shanghai</span></span>
+        <span>按新闻发布时间归天</span>
+      </div>
+      <div class="dateline-right">
+        <span>最近更新 <b class="mono">00:48</b></span>
+        <span>共 <b class="mono">16</b> 条 · 要闻 <b class="mono">0</b> 条</span>
+        <button class="batch-toggle ok" id="batchToggle" type="button" aria-expanded="false">
+          当日 1 批 · 全部正常 ▾
+        </button>
+      </div>
+    </div>
+    <div class="batch-drawer" id="batchDrawer">
+      <div><b>当日抓取批次记录</b>（每小时自动运行，24h 回看防遗漏；单源异常不影响其他来源）：</div>
+      <div class="batch-grid">
+        <span class="b-chip">00:48 ✓ +143</span>
+      </div>
+    </div>
+  </header>
+
+
+  <div class="controls-wrap">
+    <div class="cat-bar" id="catBar" role="tablist">
+      <button class="cat-btn active" data-cat="all" type="button">全部栏目 <span class="n">16</span></button>
+      <button class="cat-btn" data-cat="markets" type="button">📈 市场与经济 <span class="n">6</span></button>
+      <button class="cat-btn" data-cat="tech" type="button">💻 科技 <span class="n">3</span></button>
+      <button class="cat-btn" data-cat="world" type="button">🌍 政治与世界 <span class="n">3</span></button>
+      <button class="cat-btn" data-cat="us" type="button">🇺🇸 美国相关 <span class="n">4</span></button>
+      <button class="cat-btn" data-cat="china" type="button">🇨🇳 中国相关 <span class="n">0</span></button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="fg-label">来源</span>
+        <button class="pill-btn active" data-src="all" type="button">全部</button>
+        <button class="pill-btn" data-src="bloomberg" type="button"><span class="src-dot dot-bbg"></span>彭博</button>
+        <button class="pill-btn" data-src="reuters" type="button"><span class="src-dot dot-rtr"></span>路透</button>
+        <button class="pill-btn" data-src="wsj" type="button"><span class="src-dot dot-wsj"></span>WSJ</button>
+
+        <span class="fg-label" style="margin-left:6px">视图</span>
+        <button class="pill-btn star-only" id="starOnlyBtn" type="button">★ 仅看要闻</button>
+        <div class="seg-switch" role="group" aria-label="语言显示">
+          <button class="active" data-lang="both" type="button">中英</button>
+          <button data-lang="zh" type="button">仅中文</button>
+        </div>
+        <button class="pill-btn" id="toggleEnSumBtn" type="button">展开英文摘要</button>
+      </div>
+
+      <div class="status-right">
+        <span id="visibleCount">显示 16 / 16 条</span>
+        <button class="reset-link" id="resetBtn" type="button">重置筛选</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="sections-list" id="sectionsList">
+        <section class="cat-sec" data-cat="markets">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>📈 市场与经济</h3>
+              <span class="sec-en">MARKETS & ECONOMY</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">6 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-4180" class="item" data-source="wsj" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge wsj">WSJ</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:38</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.wsj.com/finance/regulation/freedom-holding-charged-with-defrauding-investors-through-brokerage-firm-a60ebb7e?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">自由控股公司被指控通过经纪公司欺骗投资者<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.wsj.com/finance/regulation/freedom-holding-charged-with-defrauding-investors-through-brokerage-firm-a60ebb7e?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Freedom Holding Charged With Defrauding Investors Through Brokerage Firm</a>
+
+              <p class="sum-zh">SEC 表示，这家金融服务公司对其海外经纪业务和财务状况存在误导，目前欠客户近 40 亿美元。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>The SEC said the financial services company was misleading about its overseas brokerage business and financial condition, and now owes customers almost $4 billion.</p>
+              </details>
+            </article>
+            <article id="item-4241" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:34</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-04/coreweave-shows-markets-open-for-chip-debt-deals-if-not-itself" target="_blank" rel="noopener noreferrer">CoreWeave 表明市场对芯片债务交易持开放态度（即使不是）<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-04/coreweave-shows-markets-open-for-chip-debt-deals-if-not-itself" target="_blank" rel="noopener noreferrer">CoreWeave Shows Markets Open for Chip Debt Deals, If Not Itself</a>
+
+              <p class="sum-zh">对 CoreWeave Inc. 44 亿美元芯片支持贷款的强劲需求为融资结构提供了进一步的概念证明，这种融资结构可以吸引投资者，即使他们对基础借款人的投机信用评级仍持谨慎态度。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Robust demand for CoreWeave Inc.’s $4.4 billion chip-backed loan provides further proof of concept for a financing structure that can entice investors even if they remain circumspect about the underlying borrower’s speculative credit rating.</p>
+              </details>
+            </article>
+            <article id="item-4257" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:26</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-04/mozambique-targets-global-tech-giants-with-digital-tax-rules" target="_blank" rel="noopener noreferrer">莫桑比克通过数字税收规则瞄准全球科技巨头<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-04/mozambique-targets-global-tech-giants-with-digital-tax-rules" target="_blank" rel="noopener noreferrer">Mozambique Targets Global Tech Giants With Digital Tax Rules</a>
+
+              <p class="sum-zh">莫桑比克计划对数字交易征税，与越来越多的国家一起寻求通过不断扩大的在线经济增加收入。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Mozambique plans to tax digital transactions, joining a growing number of countries seeking to boost revenue from the expanding online economy.</p>
+              </details>
+            </article>
+            <article id="item-4242" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:20</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-04/lamborghini-ceo-talks-supercar-debut-manufacturing-video" target="_blank" rel="noopener noreferrer">兰博基尼首席执行​​官谈论超级跑车的首次亮相和豪华汽车制造<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-04/lamborghini-ceo-talks-supercar-debut-manufacturing-video" target="_blank" rel="noopener noreferrer">Lamborghini CEO Talks Supercar Debut, Luxury Vehicle Manufacturing</a>
+
+              <p class="sum-zh">兰博基尼首席执行​​官 Stephan Winkelmann 讨论豪华车市场和兰博基尼 Temerario Spyder 的首次亮相。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Stephan Winkelmann, CEO of Lamborghini, discusses the luxury car market and the debut of Lamborghini's Temerario Spyder. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-4243" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:10</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-04/nvidia-slides-after-openai-fears-slow-10-q-weigh-on-investors" target="_blank" rel="noopener noreferrer">OpenAI 担忧后，英伟达股价下滑，10 季度业绩缓慢给投资者带来压力<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-04/nvidia-slides-after-openai-fears-slow-10-q-weigh-on-investors" target="_blank" rel="noopener noreferrer">Nvidia Slides After OpenAI Fears, Slow 10-Q Weigh on Investors</a>
+
+              <p class="sum-zh">英伟达 (Nvidia) 股价创下两周来最大跌幅，原因是对该芯片制造商的季度财务报告迟迟未能公布以及 OpenAI 的增长令人失望，这加剧了人们对这家陷入困境的芯片制造商的焦虑。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Nvidia Corp. shares slid the most in two weeks after concerns about the chipmaker’s slow-to-arrive quarterly financial filing and disappointing growth at OpenAI added to the anxiety surrounding the embattled chipmaker.</p>
+              </details>
+            </article>
+            <article id="item-4244" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:09</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-04/us-jobs-decline-extending-stretch-of-choppy-hiring-video" target="_blank" rel="noopener noreferrer">美国就业意外下降，招聘波动持续时间延长<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-04/us-jobs-decline-extending-stretch-of-choppy-hiring-video" target="_blank" rel="noopener noreferrer">US Jobs Unexpectedly Decline, Extending Stretch of Choppy Hiring</a>
+
+              <p class="sum-zh">尽管经济强劲扩张，美国雇主在 11 月份意外裁员，此前几个月的就业岗位也出现了大幅减少，今年的招聘情况仍持续不平衡。上个月非农就业人数减少了 6,000 人，失业率微降至 4%——近两年来的最低水平。 ZipRecruiter 首席经济学家 Nicole Bachaud 对就业形势做出反应并讨论了她对 2027 年的展望。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>US employers unexpectedly shed jobs in November and prior months were marked down, continuing a stretch of uneven hiring this year despite a strong economic expansion. Nonfarm payrolls fell by 6,000 last month, while the unemployment rate edged down to 4% — the lowest in almost two years. Nicole Bachaud, Chief Economist at ZipRecruiter, reacts to jobs and discusses her 2027 outlook. (Source: Bloomberg)</p>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="cat-sec" data-cat="tech">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>💻 科技</h3>
+              <span class="sec-en">TECHNOLOGY & AI</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">3 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-4203" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:38</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNaTNNdHEzT240NVlOcENFVTBCdzljdVBzbGh6SU1nVVpXQ19nVS1UX0dNSldvTW9qUEJlTjVjZXgyaF9qOHhJcENGYVJzTFg3MVZscFNFR2p4TXVyZ19WaVJHSmxLQXFvSWREdTBZUnp2RWJyc3NIbDBoYV9CZ1A1UFV4bmRfN1hnZlZkWWdXd25pR3NJNF80eTJla3poSlNpRXZNT2JOS3ZaejU0UnB3LXZVbw?oc=5" target="_blank" rel="noopener noreferrer">查尔斯国王和科技巨头制定了以人为本的人工智能原则<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNaTNNdHEzT240NVlOcENFVTBCdzljdVBzbGh6SU1nVVpXQ19nVS1UX0dNSldvTW9qUEJlTjVjZXgyaF9qOHhJcENGYVJzTFg3MVZscFNFR2p4TXVyZ19WaVJHSmxLQXFvSWREdTBZUnp2RWJyc3NIbDBoYV9CZ1A1UFV4bmRfN1hnZlZkWWdXd25pR3NJNF80eTJla3poSlNpRXZNT2JOS3ZaejU0UnB3LXZVbw?oc=5" target="_blank" rel="noopener noreferrer">King Charles and tech giants set out principles for human-centred AI</a>
+
+
+            </article>
+            <article id="item-4277" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:11</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-04/ukraine-s-ex-defense-chief-plans-to-raise-1-billion-for-startup" target="_blank" rel="noopener noreferrer">乌克兰前国防部长计划为初创公司筹集 10 亿美元<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-04/ukraine-s-ex-defense-chief-plans-to-raise-1-billion-for-startup" target="_blank" rel="noopener noreferrer">Ukraine’s Ex Defense Chief Plans to Raise $1 Billion for Startup</a>
+
+              <p class="sum-zh">知情人士称，乌克兰前国防部长米哈伊洛·费多罗夫 (Mykhailo Fedorov) 计划在 Palantir Technologies Inc. 牵头的一轮融资中为一家新的军事初创公司筹集 10 亿美元。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Former Ukrainian Defense Minister Mykhailo Fedorov is planning to raise $1 billion for a new military-focused startup, in a fundraising round led by Palantir Technologies Inc., people familiar with the matter said.</p>
+              </details>
+            </article>
+            <article id="item-4278" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:06</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-04/ai-posts-are-all-over-linkedin-despite-slop-crackdown-video" target="_blank" rel="noopener noreferrer">尽管严厉打击，人工智能帖子仍遍布 LinkedIn<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-04/ai-posts-are-all-over-linkedin-despite-slop-crackdown-video" target="_blank" rel="noopener noreferrer">AI Posts Are All Over LinkedIn Despite Slop Crackdown</a>
+
+              <p class="sum-zh">Almost half of LinkedIn posts are written with AI despite the platform’s clampdown on “slop,” researchers say.雅各布·里德解释道。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Almost half of LinkedIn posts are written with AI despite the platform’s clampdown on “slop,” researchers say. Jacob Reid explains. (Source: Bloomberg)</p>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="cat-sec" data-cat="world">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>🌍 政治与世界</h3>
+              <span class="sec-en">WORLD & GEOPOLITICS</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">3 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-4294" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:21</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-04/man-denies-murdering-widdecombe-trying-to-enter-farage-s-home" target="_blank" rel="noopener noreferrer">男子否认谋杀维德科姆并试图进入法拉奇的家<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-04/man-denies-murdering-widdecombe-trying-to-enter-farage-s-home" target="_blank" rel="noopener noreferrer">Man Denies Murdering Widdecombe, Trying to Enter Farage’s Home</a>
+
+              <p class="sum-zh">一名英国男子否认谋杀了前政府大臣安·维德科姆并试图进入她的政治盟友、英国改革党领袖奈杰尔·法拉奇的家。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>A British man has denied murdering former government minister Ann Widdecombe and trying to enter the home of her political ally, Reform UK leader Nigel Farage.</p>
+              </details>
+            </article>
+            <article id="item-4295" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:18</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-04/german-states-bracing-for-far-right-control-change-voting-rules" target="_blank" rel="noopener noreferrer">德国各州准备迎接极右翼控制改变投票规则<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-04/german-states-bracing-for-far-right-control-change-voting-rules" target="_blank" rel="noopener noreferrer">German States Bracing for Far-Right Control Change Voting Rules</a>
+
+              <p class="sum-zh">德国各州政府改变了投票规则，以防止极右翼的德国另类选择党在设法控制东部州的情况下阻止有关国内安全的决定。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Germany’s state governments altered voting rules to prevent the far-right Alternative for Germany party from blocking decisions on domestic security if it manages to take control in an eastern state.</p>
+              </details>
+            </article>
+            <article id="item-4185" class="item" data-source="wsj" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge wsj">WSJ</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:18</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.wsj.com/opinion/canadas-broken-healthcare-system-isnt-worth-envying-c3e9aefd?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">意见 |加拿大破碎的医疗体系并不值得羡慕<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.wsj.com/opinion/canadas-broken-healthcare-system-isnt-worth-envying-c3e9aefd?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">Opinion | Canada’s Broken Healthcare System Isn’t Worth Envying</a>
+
+              <p class="sum-zh">我无法在 10 个月内安排一次简单的结肠镜检查。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>I couldn’t get a simple colonoscopy scheduled for 10 months.</p>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="cat-sec" data-cat="us">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>🇺🇸 美国相关</h3>
+              <span class="sec-en">US POLITICS & POLICY</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">4 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-4293" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:40</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-04/hassett-doesn-t-see-pressure-on-fed-to-raise-rates-video" target="_blank" rel="noopener noreferrer">哈塞特认为美联储没有加息的压力<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-04/hassett-doesn-t-see-pressure-on-fed-to-raise-rates-video" target="_blank" rel="noopener noreferrer">Hassett Doesn't See Pressure on Fed to Raise Rates</a>
+
+              <p class="sum-zh">白宫国家经济委员会主任凯文·哈塞特表示，他对降低短期利率可能抑制通胀的非正统想法“感兴趣”。他对 11 月份美国就业报告做出反应，该报告显示 6,000 个工作岗位意外流失。他在“彭博社未平仓合约”上发表讲话。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>White House National Economic Council Director Kevin Hassett says he's "intrigued" by the unorthodox idea that lower short-term interest rates could dampen inflation. He is reacting to the November US payrolls report which showed an unexpected loss of 6,000 jobs. He speaks on "Bloomberg Open Interest." (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-4276" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:26</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-04/buck-stops-with-nvidia-s-board-hassett-says-video" target="_blank" rel="noopener noreferrer">凯文·哈塞特 (Kevin Hassett) 表示，巴克不再与 Nvidia 董事会合作<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-04/buck-stops-with-nvidia-s-board-hassett-says-video" target="_blank" rel="noopener noreferrer">Buck Stops With Nvidia's Board, Says Kevin Hassett</a>
+
+              <p class="sum-zh">White House National Economic Council Director Kevin Hassett says President Donald Trump's position on the future of Nvidia CEO Jensen Huang has been consistent. Hassett says Trump wants all the information to come out and the "buck stops" with Nvidia's board. Hassett speaks on "Bloomberg Open Interest." （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>White House National Economic Council Director Kevin Hassett says President Donald Trump's position on the future of Nvidia CEO Jensen Huang has been consistent. Hassett says Trump wants all the information to come out and the "buck stops" with Nvidia's board. Hassett speaks on "Bloomberg Open Interest." (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-4240" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:24</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-04/hassett-intrigued-by-idea-fed-rate-cuts-could-lower-inflation" target="_blank" rel="noopener noreferrer">哈塞特对降息可能降低通胀的想法“感兴趣”<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-04/hassett-intrigued-by-idea-fed-rate-cuts-could-lower-inflation" target="_blank" rel="noopener noreferrer">Hassett ‘Intrigued’ by Idea Rate Cuts Could Lower Inflation</a>
+
+              <p class="sum-zh">白宫国家经济委员会主任凯文·哈塞特呼吁人们关注一个非正统的论点，即较低的短期利率可以抑制通货膨胀，并为减少预算赤字提供基础。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>White House National Economic Council Director Kevin Hassett called attention to an unorthodox argument that lower short-term interest rates could dampen inflation, and provide a basis for reducing the budget deficit.</p>
+              </details>
+            </article>
+            <article id="item-4296" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:15</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 00:48</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-04/macron-declines-trump-s-invitation-for-a-sleep-over-at-g-20" target="_blank" rel="noopener noreferrer">特朗普的多拉 G20 会址让世界领导人在住宿地点上存在分歧<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-04/macron-declines-trump-s-invitation-for-a-sleep-over-at-g-20" target="_blank" rel="noopener noreferrer">Trump’s Doral G20 Venue Divides World Leaders on Where to Stay</a>
+
+              <p class="sum-zh">埃马纽埃尔·马克龙 (Emmanuel Macron) 表示不会留在那里。哈维尔·米雷 (Javier Milei) 热情洋溢。 20国集团领导人是否接受唐纳德·特朗普在本月峰会期间在迈阿密地区高尔夫度假村的招待并支付费用的问题已成为政治负担。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Emmanuel Macron is making a point of not staying there. Javier Milei enthusiastically is. The question of whether Group of 20 leaders accept, and pay for, Donald Trump’s hospitality at his Miami-area golf resort during this month’s summit has become politically loaded.</p>
+              </details>
+            </article>
+          </div>
+        </section>
+      <div class="empty-state" id="emptyState">
+        当前筛选条件下暂无匹配新闻，请尝试切换栏目、来源或关闭「仅看要闻」。
+      </div>
+  </main>
+
+  <footer>
+    <div>Market Dispatch（market-dispatch）· 仅采集公开 RSS 元数据，不保存正文 · 仅供个人学习研究</div>
+    <div>
+<a href="../daily/2026-12-04.html">← 12-04</a>    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️ 日间版' : '🌙 夜间版';
+    try { localStorage.setItem('md_theme', t); } catch (e) {}
+  }
+  const savedTheme = (() => { try { return localStorage.getItem('md_theme'); } catch (e) { return null; } })();
+  if (savedTheme === 'dark') applyTheme('dark');
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  const batchToggle = document.getElementById('batchToggle');
+  const batchDrawer = document.getElementById('batchDrawer');
+  if (batchToggle && batchDrawer) {
+    batchToggle.addEventListener('click', () => {
+      const open = batchDrawer.classList.toggle('open');
+      batchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.sec-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const body = head.nextElementSibling;
+      const arrow = head.querySelector('.sec-arrow');
+      const collapsed = body.classList.toggle('collapsed');
+      if (arrow) arrow.textContent = collapsed ? '▸' : '▾';
+    });
+  });
+
+  const state = { cat: 'all', src: 'all', starOnly: false, enExpanded: false };
+  const items = Array.from(document.querySelectorAll('article.item'));
+  const sections = Array.from(document.querySelectorAll('section.cat-sec'));
+  const visibleCountEl = document.getElementById('visibleCount');
+  const emptyState = document.getElementById('emptyState');
+  const resetBtn = document.getElementById('resetBtn');
+  const leadSection = document.getElementById('leadSection');
+
+  function applyFilters() {
+    let shown = 0;
+    sections.forEach(sec => {
+      const secCat = sec.dataset.cat;
+      const catMatch = state.cat === 'all' || state.cat === secCat;
+      let secShown = 0;
+      sec.querySelectorAll('article.item').forEach(item => {
+        const srcMatch = state.src === 'all' || item.dataset.source === state.src;
+        const starMatch = !state.starOnly || item.dataset.star === '1';
+        const visible = catMatch && srcMatch && starMatch;
+        item.style.display = visible ? '' : 'none';
+        if (visible) { secShown++; shown++; }
+      });
+      sec.style.display = (catMatch && secShown > 0) ? '' : 'none';
+    });
+
+    const isFiltered = state.cat !== 'all' || state.src !== 'all' || state.starOnly;
+    if (leadSection) leadSection.style.display = isFiltered ? 'none' : '';
+    if (emptyState) emptyState.classList.toggle('show', items.length > 0 && shown === 0);
+    if (resetBtn) resetBtn.classList.toggle('show', isFiltered);
+    if (visibleCountEl) visibleCountEl.textContent = `显示 ${shown} / ${items.length} 条`;
+  }
+
+  document.querySelectorAll('#catBar .cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#catBar .cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.cat = btn.dataset.cat;
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll('[data-src]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-src]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.src = btn.dataset.src;
+      applyFilters();
+    });
+  });
+
+  const starOnlyBtn = document.getElementById('starOnlyBtn');
+  if (starOnlyBtn) {
+    starOnlyBtn.addEventListener('click', () => {
+      state.starOnly = !state.starOnly;
+      starOnlyBtn.classList.toggle('active', state.starOnly);
+      applyFilters();
+    });
+  }
+
+  document.querySelectorAll('.seg-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-switch button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.body.classList.toggle('zh-only', btn.dataset.lang === 'zh');
+    });
+  });
+
+  const toggleEnSumBtn = document.getElementById('toggleEnSumBtn');
+  if (toggleEnSumBtn) {
+    toggleEnSumBtn.addEventListener('click', () => {
+      state.enExpanded = !state.enExpanded;
+      toggleEnSumBtn.classList.toggle('active', state.enExpanded);
+      toggleEnSumBtn.textContent = state.enExpanded ? '收起英文摘要' : '展开英文摘要';
+      document.querySelectorAll('details.en-sum').forEach(d => {
+        if (d.closest('.untranslated')) return;
+        d.open = state.enExpanded;
+      });
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      state.cat = 'all'; state.src = 'all'; state.starOnly = false;
+      document.querySelectorAll('#catBar .cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      document.querySelectorAll('[data-src]').forEach(b => b.classList.toggle('active', b.dataset.src === 'all'));
+      if (starOnlyBtn) starOnlyBtn.classList.remove('active');
+      applyFilters();
+    });
+  }
+})();
+</script>
+</body>
+</html>
