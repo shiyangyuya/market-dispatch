@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Dispatch · 2026-12-22（今日）</title>
+<style>
+  :root {
+    --bg: #F6F1E9;
+    --paper: #FFFDF9;
+    --tint: #EFE8DC;
+    --tint-hover: #E7DEC9;
+    --ink: #1B1917;
+    --ink-2: #44403C;
+    --ink-3: #78716C;
+    --rule: #DFD7C8;
+    --rule-strong: #1B1917;
+    --accent: #990F3D;
+    --accent-soft: #F9EBF0;
+    --gold: #9A5B06;
+    --gold-bg: #FCF6E8;
+    --gold-border: #D9A441;
+    --ok: #166534;
+    --ok-bg: #EAF5EE;
+    --err: #B91C1C;
+    --err-bg: #FDECEC;
+    --bbg-bg: #141414; --bbg-fg: #FFFFFF;
+    --rtr-bg: #C74F00; --rtr-fg: #FFFFFF;
+    --wsj-bg: #0A5894; --wsj-fg: #FFFFFF;
+    --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #121316;
+    --paper: #191B20;
+    --tint: #23262E;
+    --tint-hover: #2C303A;
+    --ink: #EDE8DF;
+    --ink-2: #BEB7AC;
+    --ink-3: #857F76;
+    --rule: #2D313B;
+    --rule-strong: #C9C0AE;
+    --accent: #E26B8D;
+    --accent-soft: #2D1D24;
+    --gold: #E3AA4F;
+    --gold-bg: #241E14;
+    --gold-border: #8B6523;
+    --ok: #4ADE80;
+    --ok-bg: #14281D;
+    --err: #F87171;
+    --err-bg: #2D1719;
+    --bbg-bg: #363A45; --bbg-fg: #F5F5F5;
+    --rtr-bg: #C74F00; --rtr-fg: #FFFFFF;
+    --wsj-bg: #1B6FB0; --wsj-fg: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 20px 48px; }
+
+  /* ===== Top Edition Bar ===== */
+  .topbar { border-bottom: 1px solid var(--rule); background: var(--paper); transition: background .2s ease; }
+  .topbar-inner {
+    max-width: 1060px; margin: 0 auto; padding: 8px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; font-size: 13px;
+  }
+  .edition-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .edition-label { color: var(--ink-3); font-size: 12px; margin-right: 6px; letter-spacing: .04em; }
+  .ed-tab {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+    border-radius: 3px; text-decoration: none; color: var(--ink-2);
+    border: 1px solid transparent; font-family: var(--mono);
+    font-size: 12.5px; font-variant-numeric: tabular-nums; transition: all .15s;
+  }
+  .ed-tab:hover { background: var(--tint); color: var(--ink); }
+  .ed-tab.active { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .ed-tab .cnt { font-size: 11px; opacity: .72; }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #22C55E;
+    display: inline-block; box-shadow: 0 0 0 2px rgba(34,197,94,.25);
+  }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .archive-link {
+    color: var(--accent); text-decoration: none; font-weight: 600;
+    font-size: 13px; padding: 4px 8px; border-radius: 3px;
+  }
+  .archive-link:hover { background: var(--accent-soft); }
+  .theme-btn {
+    background: transparent; border: 1px solid var(--rule); color: var(--ink-2);
+    padding: 4px 10px; border-radius: 3px; font-size: 12.5px; cursor: pointer; font-family: var(--sans);
+  }
+  .theme-btn:hover { background: var(--tint); color: var(--ink); }
+
+  /* ===== History / Archive Banner ===== */
+  .history-banner {
+    margin-top: 16px; padding: 9px 16px; background: var(--tint); border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 12.5px; color: var(--ink-2);
+  }
+  .history-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .history-banner a:hover { text-decoration: underline; }
+
+  /* ===== Broadsheet Masthead ===== */
+  .masthead { padding: 26px 0 0; text-align: center; }
+  .masthead-kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .24em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px;
+  }
+  .masthead h1 {
+    font-family: var(--serif); font-size: clamp(32px, 4.4vw, 46px);
+    font-weight: 700; letter-spacing: .02em; color: var(--ink); line-height: 1.12;
+  }
+  .dateline {
+    margin-top: 16px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong);
+    padding: 8px 4px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--ink-2);
+  }
+  .dateline-left, .dateline-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .dateline b { color: var(--ink); font-weight: 600; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .batch-toggle {
+    border: 1px solid transparent; padding: 2px 9px; border-radius: 3px;
+    font-size: 12px; cursor: pointer; font-family: var(--sans);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .batch-toggle.ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(22,101,52,.22); }
+  .batch-toggle.bad { background: var(--err-bg); color: var(--err); border-color: rgba(185,28,28,.22); }
+  .batch-toggle:hover { filter: brightness(.96); }
+  .batch-drawer {
+    display: none; background: var(--paper); border-bottom: 1px solid var(--rule);
+    padding: 12px 16px; text-align: left; font-size: 12px; color: var(--ink-2);
+  }
+  .batch-drawer.open { display: block; }
+  .batch-grid {
+    display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .b-chip { padding: 2px 7px; border-radius: 2px; background: var(--ok-bg); color: var(--ok); }
+  .b-chip.bad { background: var(--err-bg); color: var(--err); font-weight: 600; }
+
+  /* ===== Front-Page Lead Briefing ===== */
+  .lead-section {
+    margin-top: 22px; background: var(--paper); border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent); padding: 16px 20px 18px;
+  }
+  .lead-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .lead-header h2 {
+    font-family: var(--serif); font-size: 16px; color: var(--accent);
+    letter-spacing: .04em; display: flex; align-items: center; gap: 6px;
+  }
+  .lead-header .sub { font-size: 12px; color: var(--ink-3); }
+  .lead-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px;
+  }
+  .lead-card {
+    padding: 10px 12px; border: 1px solid var(--rule); background: var(--bg);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .lead-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; }
+  .lead-cat { color: var(--ink-3); font-weight: 600; }
+  .lead-reason {
+    color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold-border);
+    padding: 0 6px; border-radius: 2px; font-size: 11px;
+  }
+  .lead-title-zh {
+    display: block; font-size: 15px; font-weight: 700; line-height: 1.42;
+    color: var(--ink); text-decoration: none;
+  }
+  .lead-title-zh:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .lead-title-en {
+    font-family: var(--serif); font-size: 12.5px; line-height: 1.38;
+    color: var(--ink-3); margin-top: 4px;
+  }
+  .lead-foot {
+    display: flex; align-items: center; justify-content: space-between; font-size: 11.5px;
+    color: var(--ink-3); padding-top: 6px; border-top: 1px dashed var(--rule);
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .lead-foot a { color: var(--accent); text-decoration: none; font-family: var(--sans); font-weight: 500; }
+  .lead-foot a:hover { text-decoration: underline; }
+
+  /* ===== Sticky Reading Controls ===== */
+  .controls-wrap {
+    position: sticky; top: 0; z-index: 40; margin-top: 20px;
+    background: var(--bg); padding: 10px 0 8px; border-bottom: 1px solid var(--rule);
+  }
+  .cat-bar {
+    display: flex; align-items: center; gap: 4px; overflow-x: auto;
+    padding-bottom: 8px; border-bottom: 1px solid var(--rule); scrollbar-width: none;
+  }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    border: none; background: transparent; color: var(--ink-2); font-family: var(--sans);
+    font-size: 13.5px; font-weight: 600; padding: 5px 11px; border-radius: 3px;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+    transition: all .15s;
+  }
+  .cat-btn:hover { background: var(--tint); color: var(--ink); }
+  .cat-btn.active { background: var(--ink); color: var(--paper); }
+  .cat-btn .n { font-family: var(--mono); font-size: 11.5px; font-weight: 500; opacity: .72; }
+
+  .filter-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; padding-top: 8px; font-size: 12.5px;
+  }
+  .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .fg-label { color: var(--ink-3); font-size: 12px; margin-right: 2px; }
+  .pill-btn {
+    background: var(--paper); border: 1px solid var(--rule); color: var(--ink-2);
+    padding: 3px 10px; border-radius: 3px; font-size: 12.5px; cursor: pointer;
+    font-family: var(--sans); display: inline-flex; align-items: center; gap: 5px; transition: all .15s;
+  }
+  .pill-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+  .pill-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .pill-btn.star-only.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .src-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .dot-bbg { background: var(--bbg-bg); }
+  .dot-rtr { background: var(--rtr-bg); }
+  .dot-wsj { background: var(--wsj-bg); }
+  [data-theme="dark"] .dot-bbg { background: #E5E7EB; }
+
+  .seg-switch {
+    display: inline-flex; border: 1px solid var(--rule); border-radius: 3px;
+    overflow: hidden; background: var(--paper);
+  }
+  .seg-switch button {
+    border: none; background: transparent; color: var(--ink-2);
+    padding: 3px 9px; font-size: 12px; cursor: pointer; font-family: var(--sans);
+  }
+  .seg-switch button.active { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .status-right { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: 12px; font-family: var(--mono); }
+  .reset-link {
+    background: none; border: none; color: var(--accent); cursor: pointer;
+    font-size: 12px; font-family: var(--sans); text-decoration: underline; display: none;
+  }
+  .reset-link.show { display: inline; }
+
+  /* ===== Editorial Sections ===== */
+  .sections-list { margin-top: 22px; display: flex; flex-direction: column; gap: 28px; }
+  section.cat-sec { background: var(--paper); border: 1px solid var(--rule); border-top: 2.5px solid var(--rule-strong); }
+  .sec-head {
+    padding: 12px 22px; border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; user-select: none;
+  }
+  .sec-head:hover { background: var(--tint); }
+  .sec-title-wrap { display: flex; align-items: baseline; gap: 10px; }
+  .sec-head h3 { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: .03em; }
+  .sec-en { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .sec-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
+  .sec-body.collapsed { display: none; }
+
+  /* ===== Article Row ===== */
+  article.item { padding: 15px 22px; border-bottom: 1px solid var(--rule); transition: background .12s; }
+  article.item:last-child { border-bottom: none; }
+  article.item:hover { background: rgba(153, 15, 61, .02); }
+  article.item.star { background: var(--gold-bg); border-left: 3.5px solid var(--gold-border); padding-left: 18.5px; }
+  article.item:target { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .item-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 6px;
+  }
+  .meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em;
+    padding: 1px 7px; border-radius: 2px; line-height: 1.5;
+  }
+  .badge.bbg { background: var(--bbg-bg); color: var(--bbg-fg); }
+  .badge.rtr { background: var(--rtr-bg); color: var(--rtr-fg); }
+  .badge.wsj { background: var(--wsj-bg); color: var(--wsj-fg); }
+
+  .star-pill { font-size: 11.5px; font-weight: 700; color: var(--gold); }
+  .why-pill { font-size: 11px; color: var(--gold); border: 1px solid var(--gold-border); padding: 0 6px; border-radius: 2px; }
+  .tag-warn { font-size: 11px; background: var(--err-bg); color: var(--err); padding: 0 6px; border-radius: 2px; font-weight: 600; }
+  .tag-cross { font-size: 11px; background: var(--accent-soft); color: var(--accent); padding: 0 6px; border-radius: 2px; font-weight: 600; }
+  .tag-muted { font-size: 11px; background: var(--tint); color: var(--ink-3); padding: 0 6px; border-radius: 2px; }
+
+  .time-pair {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono);
+    font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--ink-3); white-space: nowrap;
+  }
+  .time-pair .t-pub { color: var(--ink-2); }
+  .time-pair .t-pub b { color: var(--ink); font-weight: 600; }
+  .time-pair .t-sep { opacity: .45; }
+  .time-pair .t-crt { color: var(--ink-3); }
+
+  .title-zh {
+    display: inline-block; font-size: 16.5px; font-weight: 700; line-height: 1.42;
+    color: var(--ink); text-decoration: none;
+  }
+  .title-zh:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .title-zh .ext { font-size: 12.5px; color: var(--ink-3); margin-left: 4px; font-weight: 400; }
+  .title-en {
+    display: block; margin-top: 3px; font-family: var(--serif); font-size: 13.5px;
+    line-height: 1.4; color: var(--ink-3); text-decoration: none;
+  }
+  .title-en:hover { color: var(--ink); text-decoration: underline; }
+  .item.untranslated .title-en { font-size: 16px; font-weight: 600; color: var(--ink); margin-top: 0; }
+
+  .sum-zh { margin-top: 6px; font-size: 14px; line-height: 1.65; color: var(--ink-2); max-width: 82ch; }
+  details.en-sum { margin-top: 6px; max-width: 82ch; }
+  details.en-sum summary {
+    font-size: 12px; color: var(--ink-3); cursor: pointer; user-select: none;
+    list-style: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  details.en-sum summary::-webkit-details-marker { display: none; }
+  details.en-sum summary::before { content: "▸"; font-size: 11px; transition: transform .15s; }
+  details.en-sum[open] summary::before { transform: rotate(90deg); }
+  details.en-sum summary:hover { color: var(--ink); }
+  details.en-sum p {
+    margin-top: 5px; padding-left: 10px; border-left: 2px solid var(--rule);
+    font-family: var(--serif); font-size: 13px; line-height: 1.55; color: var(--ink-3);
+  }
+
+  body.zh-only .title-en,
+  body.zh-only .lead-title-en { display: none; }
+  body.zh-only .item.untranslated .title-en { display: block; }
+
+  .empty-state {
+    display: none; text-align: center; padding: 48px 20px;
+    background: var(--paper); border: 1px solid var(--rule); color: var(--ink-3); font-size: 14px;
+  }
+  .empty-state.show { display: block; }
+
+  /* ===== Footer ===== */
+  footer {
+    margin-top: 36px; padding-top: 16px; border-top: 2px solid var(--rule-strong);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ink-3);
+  }
+  footer a { color: var(--ink-2); text-decoration: none; }
+  footer a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (max-width: 820px) {
+    .lead-grid { grid-template-columns: 1fr; }
+    article.item { padding: 14px 16px; }
+    .sec-head { padding: 11px 16px; }
+    .time-pair { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="版面切换">
+  <div class="topbar-inner">
+    <div class="edition-tabs">
+      <span class="edition-label">近 3 天</span>
+      <a class="ed-tab active" href="../index.html">
+<span class="live-dot" title="今日滚动更新中"></span>今日 12-22 <span class="cnt">77</span>
+      </a>
+      <a class="ed-tab" href="../daily/2026-12-21.html">
+昨日 12-21 <span class="cnt">310</span>
+      </a>
+      <a class="ed-tab" href="../daily/2026-12-20.html">
+前日 12-20 <span class="cnt">203</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a class="archive-link" href="../archive/index.html">历史归档 →</a>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 夜间版</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+
+  <header class="masthead">
+    <div class="masthead-kicker">BLOOMBERG · REUTERS · WSJ</div>
+    <h1>Market Dispatch</h1>
+    <div class="dateline">
+      <div class="dateline-left">
+        <span><b>2026 年 12 月 22 日</b> 星期二</span>
+        <span>时区 <span class="mono">Asia/Shanghai</span></span>
+        <span>按新闻发布时间归天</span>
+      </div>
+      <div class="dateline-right">
+        <span>最近更新 <b class="mono">05:36</b></span>
+        <span>共 <b class="mono">77</b> 条 · 要闻 <b class="mono">4</b> 条</span>
+        <button class="batch-toggle ok" id="batchToggle" type="button" aria-expanded="false">
+          当日 1 批 · 全部正常 ▾
+        </button>
+      </div>
+    </div>
+    <div class="batch-drawer" id="batchDrawer">
+      <div><b>当日抓取批次记录</b>（每小时自动运行，24h 回看防遗漏；单源异常不影响其他来源）：</div>
+      <div class="batch-grid">
+        <span class="b-chip">05:36 ✓ +139</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="lead-section" id="leadSection" aria-label="今日要闻头条">
+    <div class="lead-header">
+      <h2>★ 今日要闻头条（4）</h2>
+      <span class="sub">三信号自动研判（标题特征词 / 跨源同事件 / GN 头条） · 点击定位详情</span>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card">
+        <div>
+          <div class="lead-meta">
+            <span class="badge rtr">路透</span>
+            <span class="lead-cat">市场与经济</span>
+<span class="lead-reason">GN头条</span>          </div>
+          <a class="lead-title-zh" href="#item-9291">由于中东袭击超过了对供应过剩的担忧，油价收高</a>
+<div class="lead-title-en">Oil settles higher as Middle East attacks outweigh concerns about oversupply</div>        </div>
+        <div class="lead-foot">
+          <span>发布 04:26 · 抓取 05:36</span>
+          <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </div>
+      <div class="lead-card">
+        <div>
+          <div class="lead-meta">
+            <span class="badge rtr">路透</span>
+            <span class="lead-cat">科技</span>
+<span class="lead-reason">GN头条</span>          </div>
+          <a class="lead-title-zh" href="#item-9248">在代理脱离脚本几天后，OpenAI 为特定公司提供了访问强大的内部人工智能模型的机会</a>
+<div class="lead-title-en">OpenAI offers select firms access to powerful internal AI models days after agents go off-script</div>        </div>
+        <div class="lead-foot">
+          <span>发布 03:47 · 抓取 05:36</span>
+          <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </div>
+      <div class="lead-card">
+        <div>
+          <div class="lead-meta">
+            <span class="badge rtr">路透</span>
+            <span class="lead-cat">政治与世界</span>
+<span class="lead-reason">GN头条</span>          </div>
+          <a class="lead-title-zh" href="#item-9238">随着黑海袭击的增加，北约盟国向罗马尼亚部署反无人机资产</a>
+<div class="lead-title-en">NATO allies deploy anti-drone assets to Romania as Black Sea attacks mount</div>        </div>
+        <div class="lead-foot">
+          <span>发布 02:00 · 抓取 05:36</span>
+          <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNeG5UUUg3cHhsTi1OQW1URi1yODNZLTFrRUxNbGpDaEJlQmd1dVZkN0ZGOVF1T0Q0anVmRUw1ZzA0YVhpQnNKMVZVOTVZeFNjbVhjUW9iOUNuU0xmbDEycW8wTlNTNnI3Ymc4WVpYaE8wV2IyaTE5bTlHcVN3QW1WZUxUbjFHendJNmhaSzBwWVl3UW1aVHFLcDJiUlp2NTliaVdwQUNNSURfMnZHTHZj?oc=5" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </div>
+      <div class="lead-card">
+        <div>
+          <div class="lead-meta">
+            <span class="badge rtr">路透</span>
+            <span class="lead-cat">政治与世界</span>
+<span class="lead-reason">GN头条</span>          </div>
+          <a class="lead-title-zh" href="#item-9243">乌克兰泽伦斯基可能面临竞争对手扎卢日尼的新挑战</a>
+<div class="lead-title-en">Ukraine's Zelenskiy could face new challenge from rival Zaluzhnyi</div>        </div>
+        <div class="lead-foot">
+          <span>发布 01:19 · 抓取 05:36</span>
+          <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPS0Q3b3FVZkVlWUdyV19SbmJZMHllWUt2ckswRlNTLTIwVmpOYllheEpJNUNVcjZwV1d3cXFCbUh1bGRnWHF1RHhBUUdaVjBsV3NrLVJQUEJBcUh4YnZKMG5NZGJrTWc4YTdNa3ZMUTRoNDdwUHNFY2x5UnV0dW4yZXlRNVlqb2lPX3VEVjc0NlRSb0JxMGNmZ0dUZlBxOVd3R2o5YVFRbS1UTHgz?oc=5" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls-wrap">
+    <div class="cat-bar" id="catBar" role="tablist">
+      <button class="cat-btn active" data-cat="all" type="button">全部栏目 <span class="n">77</span></button>
+      <button class="cat-btn" data-cat="markets" type="button">📈 市场与经济 <span class="n">16</span></button>
+      <button class="cat-btn" data-cat="tech" type="button">💻 科技 <span class="n">19</span></button>
+      <button class="cat-btn" data-cat="world" type="button">🌍 政治与世界 <span class="n">26</span></button>
+      <button class="cat-btn" data-cat="us" type="button">🇺🇸 美国相关 <span class="n">11</span></button>
+      <button class="cat-btn" data-cat="china" type="button">🇨🇳 中国相关 <span class="n">5</span></button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="fg-label">来源</span>
+        <button class="pill-btn active" data-src="all" type="button">全部</button>
+        <button class="pill-btn" data-src="bloomberg" type="button"><span class="src-dot dot-bbg"></span>彭博</button>
+        <button class="pill-btn" data-src="reuters" type="button"><span class="src-dot dot-rtr"></span>路透</button>
+        <button class="pill-btn" data-src="wsj" type="button"><span class="src-dot dot-wsj"></span>WSJ</button>
+
+        <span class="fg-label" style="margin-left:6px">视图</span>
+        <button class="pill-btn star-only" id="starOnlyBtn" type="button">★ 仅看要闻</button>
+        <div class="seg-switch" role="group" aria-label="语言显示">
+          <button class="active" data-lang="both" type="button">中英</button>
+          <button data-lang="zh" type="button">仅中文</button>
+        </div>
+        <button class="pill-btn" id="toggleEnSumBtn" type="button">展开英文摘要</button>
+      </div>
+
+      <div class="status-right">
+        <span id="visibleCount">显示 77 / 77 条</span>
+        <button class="reset-link" id="resetBtn" type="button">重置筛选</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="sections-list" id="sectionsList">
+        <section class="cat-sec" data-cat="markets">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>📈 市场与经济</h3>
+              <span class="sec-en">MARKETS & ECONOMY</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">16 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-9291" class="item star" data-source="reuters" data-star="1">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+                  <span class="star-pill">★ 要闻</span>
+<span class="why-pill">GN头条</span><span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:26</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5" target="_blank" rel="noopener noreferrer">由于中东袭击超过了对供应过剩的担忧，油价收高<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5" target="_blank" rel="noopener noreferrer">Oil settles higher as Middle East attacks outweigh concerns about oversupply</a>
+
+
+            </article>
+            <article id="item-9318" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>05:12</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/venezuela-scraps-levies-on-businesses-in-sweeping-tax-overhaul" target="_blank" rel="noopener noreferrer">委内瑞拉在全面税收改革中取消对企业征税<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/venezuela-scraps-levies-on-businesses-in-sweeping-tax-overhaul" target="_blank" rel="noopener noreferrer">Venezuela Scraps Levies on Businesses in Sweeping Tax Overhaul</a>
+
+              <p class="sum-zh">委内瑞拉国民议会周一一致批准了一项全面的税收改革，取消了一系列对企业的征税，减少了某些税收处罚，旨在为投资者提供更大的法律确定性，以帮助该国寻求重振经济。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Venezuela’s National Assembly unanimously approved a sweeping tax overhaul Monday that eliminates a series of levies on businesses, reduces certain tax penalties and aims to provide greater legal certainty for investors as the country seeks to revive its economy.</p>
+              </details>
+            </article>
+            <article id="item-9304" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>05:07</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/after-46-loss-in-2026-brazil-hedge-fund-vista-turns-to-xp-pact" target="_blank" rel="noopener noreferrer">2026 年损失 46% 后，巴西对冲基金 Vista 转向 XP Pact<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/after-46-loss-in-2026-brazil-hedge-fund-vista-turns-to-xp-pact" target="_blank" rel="noopener noreferrer">After 46% Loss in 2026, Brazil Hedge Fund Vista Turns to XP Pact</a>
+
+              <p class="sum-zh">在经历了 2026 年的惨重损失后，巴西对冲基金 Vista Capital 宣布与 XP Asset Management 达成一项安排，该公司的主要投资工具将集中到 XP Global 对冲基金。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>After enduring brutal losses in 2026, Brazilian hedge fund Vista Capital announced a arrangement with XP Asset Management that will see the firm’s main vehicles converging investments into XP Global Hedge fund.</p>
+              </details>
+            </article>
+            <article id="item-9307" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:49</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/odd-lots-why-t-34-tank-is-so-important-in-world-history-video" target="_blank" rel="noopener noreferrer">奇怪的事情：为什么 T-34 坦克在世界历史上如此重要<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/odd-lots-why-t-34-tank-is-so-important-in-world-history-video" target="_blank" rel="noopener noreferrer">Odd Lots: Why the T-34 Tank Is So Important in World History</a>
+
+              <p class="sum-zh">传奇历史学家兼作家亚当·图兹 (Adam Tooze) 与乔·韦森塔尔 (Joe Weisenthal) 和特雷西·阿洛韦 (TracyAlloway) 一起讨论纳粹战时经济以及他对 T-34 坦克的钦佩。他们在纽约城市酒厂现场录制的 Odd Lot 播客上发表了讲话。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Legendary historian and author Adam Tooze joins Joe Weisenthal and Tracy Alloway to discuss the Nazi wartime economy and his admiration for the T-34 tank. They spoke on the Odd Lots podcast, recorded live at New York’s City Winery. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9284" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:35</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOMTVrTHRHa014dG13al9odFAta1ZITGE2M3Ftd2EwZzh1TUxtNE9hS1I3a1lSWV9VLTdULXVOaU9vNnExZEwzSzJhTXRsYk5SRVo2TWh1anNPSmRiUWVhRzBRQ3hURDdaRFEyT1lBaUJaTFlUS05XOHhpYklSUHZOZnh3RWNBMndoVUdGcUlkT3FlS2tNN2JMQ2FTMF9Rd21pUjZRcGluSTMzV3VHcUNseVYzLXkzLXpVbUtUZjBpbWNwWU9veVNjZnZB?oc=5" target="_blank" rel="noopener noreferrer">沃什重组公共沟通，美联储利率预测图的命运不确定<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOMTVrTHRHa014dG13al9odFAta1ZITGE2M3Ftd2EwZzh1TUxtNE9hS1I3a1lSWV9VLTdULXVOaU9vNnExZEwzSzJhTXRsYk5SRVo2TWh1anNPSmRiUWVhRzBRQ3hURDdaRFEyT1lBaUJaTFlUS05XOHhpYklSUHZOZnh3RWNBMndoVUdGcUlkT3FlS2tNN2JMQ2FTMF9Rd21pUjZRcGluSTMzV3VHcUNseVYzLXkzLXpVbUtUZjBpbWNwWU9veVNjZnZB?oc=5" target="_blank" rel="noopener noreferrer">Fate of Fed's rate-projection chart uncertain as Warsh retools public communications</a>
+
+
+            </article>
+            <article id="item-9308" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:29</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/tc-energy-plans-c-5-8-billion-spending-for-canada-gas-lines" target="_blank" rel="noopener noreferrer">TC Energy 计划斥资 58 亿加元建设加拿大天然气管道<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/tc-energy-plans-c-5-8-billion-spending-for-canada-gas-lines" target="_blank" rel="noopener noreferrer">TC Energy Plans C$5.8 Billion Spending for Canada Gas Lines</a>
+
+              <p class="sum-zh">根据一份监管文件，TC Energy Corp. 计划在未来五年内向加拿大西部天然气管道投资 58.3 亿加元（41 亿美元），以应对油砂生产商和发电商预期激增的需求。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>TC Energy Corp. plans to invest C$5.83 billion ($4.1 billion) in Western Canadian natural gas pipelines over the next five years to cope with an expected surge in demand from oil sands producers and power generators, according to a regulatory filing.</p>
+              </details>
+            </article>
+            <article id="item-9309" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:28</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/historian-adam-tooze-are-we-on-the-brink-of-another-world-war" target="_blank" rel="noopener noreferrer">历史学家亚当·图兹：我们是否正处于另一场世界大战的边缘？<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/historian-adam-tooze-are-we-on-the-brink-of-another-world-war" target="_blank" rel="noopener noreferrer">Historian Adam Tooze: Are We on the Brink of Another World War?</a>
+
+              <p class="sum-zh">在过去的几年里，我们看到了威权主义的崛起、金融和社会体系的瓦解以及对资源控制的巩固——这些事件是否与战前的 1930 年代相呼应？传奇历史学家兼作家亚当·图兹 (Adam Tooze) 与乔·韦森塔尔 (Joe Weisenthal) 和特雷西·阿洛韦 (TracyAlloway) 一起谈论他是否认为我们会进入另一场世界大战。他们在纽约城市酒厂现场录制的 Odd Lot 播客上发表了讲话。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>In the past years, we’ve seen the rise of authoritarianism, an unraveling of financial and social systems and consolidation of control over resources — are these events echoing those of pre-war 1930s? Legendary historian and author Adam Tooze joins Joe Weisenthal and Tracy Alloway to talk about whether he sees us entering another World War. They spoke on the Odd Lots podcast, recorded live at New York’s City Winery. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9313" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:22</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/morgan-stanley-s-wilson-says-path-clear-for-robust-s-p-500-rally" target="_blank" rel="noopener noreferrer">摩根士丹利 (Morgan Stanley) 威尔逊表示，标普 500 指数强劲反弹之路已畅通无阻<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/morgan-stanley-s-wilson-says-path-clear-for-robust-s-p-500-rally" target="_blank" rel="noopener noreferrer">Morgan Stanley’s Wilson Says Path Clear for Robust S&P 500 Rally</a>
+
+              <p class="sum-zh">摩根士丹利 (Morgan Stanley) 的迈克·威尔逊 (Mike Wilson) 表示，他非常看好美国股市，近期的暴跌为 2027 年强劲反弹扫清了道路。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Morgan Stanley’s Mike Wilson says he’s very bullish on US stocks with the recent slump clearing the path for a robust rally into 2027.</p>
+              </details>
+            </article>
+            <article id="item-9290" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:18</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5" target="_blank" rel="noopener noreferrer">由于加息押注推高收益率，金价跌至近三周低点<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5" target="_blank" rel="noopener noreferrer">Gold slips to near three-week low as rate-hike bets lift yields</a>
+
+
+            </article>
+            <article id="item-9319" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:15</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/argentine-economy-flatlines-ahead-of-milei-s-reelection-bid" target="_blank" rel="noopener noreferrer">米莱竞选连任前阿根廷经济停滞不前<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/argentine-economy-flatlines-ahead-of-milei-s-reelection-bid" target="_blank" rel="noopener noreferrer">Argentine Economy Flatlines Ahead of Milei’s Reelection Bid</a>
+
+              <p class="sum-zh">阿根廷经济在 10 月份陷入停滞，加剧了总统哈维尔·米莱 (Javier Milei) 在明年竞选连任之前面临的挑战。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Argentina’s economy stagnated in October, adding to the challenges facing President Javier Milei ahead of his reelection bid next year.</p>
+              </details>
+            </article>
+            <article id="item-9314" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:18</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/opinion-this-measles-outbreak-was-preventable-video" target="_blank" rel="noopener noreferrer">美国的麻疹疫情是可以预防的<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/opinion-this-measles-outbreak-was-preventable-video" target="_blank" rel="noopener noreferrer">America’s Measles Outbreak Was Preventable</a>
+
+              <p class="sum-zh">彭博社观点专栏作家丽莎·贾维斯表示，疾病预防控制中心和美国卫生部缺乏指导导致美国各地出现不必要的死亡和感染。最近对指导方针的改变是否太少、太晚了？ （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>A lack of guidance from the CDC and US Department of Health has lead to needless death and infections across the US, says Bloomberg Opinion columnist Lisa Jarvis. Are recent changes on guidance too little, too late? (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9321" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:13</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/french-lawmakers-ask-constitutional-council-to-review-budget" target="_blank" rel="noopener noreferrer">法国议员要求宪法委员会审查预算<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/french-lawmakers-ask-constitutional-council-to-review-budget" target="_blank" rel="noopener noreferrer">French Lawmakers Ask Constitutional Council to Review Budget</a>
+
+              <p class="sum-zh">根据最高法院网站上公布的文件，法国宪法委员会收到了总理和议员提交的审查2027年国家预算和社会保障预算的请求。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>France’s Constitutional Council received requests to review the 2027 state budget and the social security budget filed by the prime minister and lawmakers, according to documents published on the top court’s website.</p>
+              </details>
+            </article>
+            <article id="item-9315" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:49</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/eu-set-to-cut-tariffs-on-venezuelan-goods-as-trade-surges" target="_blank" rel="noopener noreferrer">随着贸易激增，欧盟将削减委内瑞拉商品关税<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/eu-set-to-cut-tariffs-on-venezuelan-goods-as-trade-surges" target="_blank" rel="noopener noreferrer">EU Set to Cut Tariffs on Venezuelan Goods as Trade Surges</a>
+
+              <p class="sum-zh">欧盟将降低或取消对委内瑞拉多种商品的关税，这是这个南美国家在多年孤立后迈向经济重新一体化的又一步。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>The European Union is set to lower or eliminate tariffs on a wide range of Venezuelan goods, in another step toward the South American country’s economic reintegration after years of isolation.</p>
+              </details>
+            </article>
+            <article id="item-9322" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:48</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/can-berlin-seize-its-way-out-of-a-housing-crisis-video" target="_blank" rel="noopener noreferrer">柏林能否摆脱住房危机？<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/can-berlin-seize-its-way-out-of-a-housing-crisis-video" target="_blank" rel="noopener noreferrer">Can Berlin Seize Its Way Out of a Housing Crisis?</a>
+
+              <p class="sum-zh">在柏林，只有六分之一的居民拥有自己的房屋，租房者指责企业房东将利润置于维护之上。左翼党政客埃利夫·埃拉尔普 (Elif Eralp) 利用这种愤怒在 2026 年 9 月的选举中意外获胜，承诺从该市最大的私人房东手中没收约 22 万套公寓。 She wants to use a little-known provision of Germany’s constitution to bring them into public ownership.支持者表示，该计划将降低租金，而批评者则警告称，这将损害产权并阻碍投资。现在，随着埃拉尔普领导柏林联合政府谈判，问题是她能否兑现承诺。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>In Berlin, where just one in six residents owns their home, renters accuse corporate landlords of putting profits ahead of maintenance. Left Party politician Elif Eralp tapped into that anger to pull off a surprise victory in the September 2026 election, promising to seize some 220,000 apartments from the city’s biggest private landlords. She wants to use a little-known provision of Germany’s constitution to bring them into public ownership. Supporters say the plan would lower rents, while critics warn it would undermine property rights and deter investment. Now, as Eralp leads coalition talks to govern Berlin, the question is whether she can deliver on her promise. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9317" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:38</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/how-gen-z-is-saving-movie-theaters-video" target="_blank" rel="noopener noreferrer">《世界末日与沙丘：第三部》周末票房收入创纪录 4.65 亿美元<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/how-gen-z-is-saving-movie-theaters-video" target="_blank" rel="noopener noreferrer">Doomsday and Dune: Part Three Lead to Record $465 Million Weekend</a>
+
+              <p class="sum-zh">Skydance Corp. 旗下华纳兄弟影业出品的华特迪士尼公司 (Walt Disney Co.) 出品的《复仇者联盟 3：世界末日》和《沙丘：第三部》帮助好莱坞周末票房收入达到创纪录的 4.65 亿美元。全球最大的代表电影院的贸易集团 Cinema United 的首席执行官迈克尔·奥利里 (Michael O’Leary) 与彭博电视和广播电台一起解释 Z 世代、大片热播和 27 亿美元的影院升级如何推动行业复兴。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Walt Disney Co.’s Avengers: Doomsday and Dune: Part Three from Skydance Corp.’s Warner Bros. Pictures helped Hollywood take in a record $465 million in ticket sales over the weekend. Michael O’Leary, CEO of Cinema United, the world’s largest trade group representing movie theaters joins Bloomberg TV and Radio to explain how Gen Z, blockbuster hits and $2.7 billion in theater upgrades are fueling an industry resurgence. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9316" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:42</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/ai-companies-drive-record-private-placement-sales-wider-spreads" target="_blank" rel="noopener noreferrer">拥有百年历史的私人债务市场在人工智能的推动下三年内翻了一番<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/ai-companies-drive-record-private-placement-sales-wider-spreads" target="_blank" rel="noopener noreferrer">Century-Old Private Debt Market Doubles in Three Years on AI</a>
+
+              <p class="sum-zh">通常沉寂的高级私募市场正在加速发展，因为需要大量资金的科技公司到处借贷，并发现这个市场可以容纳复杂的交易。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>The usually sleepy market for high-grade private placements is kicking into a higher gear as tech companies with vast needs for capital are borrowing everywhere, and finding that this market can accommodate complex deals.</p>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="cat-sec" data-cat="tech">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>💻 科技</h3>
+              <span class="sec-en">TECHNOLOGY & AI</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">19 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-9248" class="item star" data-source="reuters" data-star="1">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+                  <span class="star-pill">★ 要闻</span>
+<span class="why-pill">GN头条</span><span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:47</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5" target="_blank" rel="noopener noreferrer">在代理脱离脚本几天后，OpenAI 为特定公司提供了访问强大的内部人工智能模型的机会<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5" target="_blank" rel="noopener noreferrer">OpenAI offers select firms access to powerful internal AI models days after agents go off-script</a>
+
+
+            </article>
+            <article id="item-9326" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>05:16</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/ai-chip-financing-is-key-credit-challenge-of-2027-jpmorgan-says" target="_blank" rel="noopener noreferrer">摩根大通表示，人工智能芯片融资是 2027 年的主要信贷挑战<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/ai-chip-financing-is-key-credit-challenge-of-2027-jpmorgan-says" target="_blank" rel="noopener noreferrer">AI Chip Financing Is Key Credit Challenge of 2027, JPMorgan Says</a>
+
+              <p class="sum-zh">摩根大通表示，寻找新的方法来满足人工智能芯片巨大的资本需求可能是明年投资级信贷市场面临的最大挑战。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Finding new ways to fund the enormous capital requirements for artificial intelligence chips will likely be the biggest challenge facing the investment-grade credit market next year, according to JPMorgan Chase & Co.</p>
+              </details>
+            </article>
+            <article id="item-9327" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>05:16</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/spacex-s-starship-launches-in-test-to-perform-first-double-catch" target="_blank" rel="noopener noreferrer">SpaceX 的星际飞船进行首次双捕获测试<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/spacex-s-starship-launches-in-test-to-perform-first-double-catch" target="_blank" rel="noopener noreferrer">SpaceX’s Starship Launches in Test to Perform First Double Catch</a>
+
+              <p class="sum-zh">SpaceX 的大型星际飞船进行了一次测试，旨在首次在同一任务中回收火箭的两个部分，这是朝着埃隆·马斯克使飞船完全可重复使用的目标迈出的关键一步。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>SpaceX’s massive Starship launched in a test that aims to recover both parts of the rocket in the same mission for the first time, a critical step toward Elon Musk’s goal of making the vehicle fully reusable.</p>
+              </details>
+            </article>
+            <article id="item-9328" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>05:04</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/historian-adam-tooze-on-writing-books-in-the-age-of-ai-video" target="_blank" rel="noopener noreferrer">奇怪的事情：历史学家 Adam Tooze 谈人工智能时代的书籍​​写作<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/historian-adam-tooze-on-writing-books-in-the-age-of-ai-video" target="_blank" rel="noopener noreferrer">Odd Lots: Historian Adam Tooze on Writing Books in the Age of AI</a>
+
+              <p class="sum-zh">传奇历史学家兼作家亚当·图兹 (Adam Tooze) 与乔·韦森塔尔 (Joe Weisenthal) 和特雷西·阿洛韦 (TracyAlloway) 一起讨论多年来不同的技术（从搜索引擎到社交媒体再到人工智能）如何影响他的写作方式。他们在纽约城市酒厂现场录制的 Odd Lot 播客上发表了讲话。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Legendary historian and author Adam Tooze joins Joe Weisenthal and Tracy Alloway to discuss how different technologies over the years — from search engines to social media to AI — have influenced the way he writes his books. They spoke on the Odd Lots podcast, recorded live at New York’s City Winery. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9271" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:45</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNWXk2dnJNUWtkYWdybzhjRHZERDdvY2tFYWphQTVaUU5henFWSGJWakF5ZklnZUtWS0k3dWxnNTk3aWNILUlKOFlqcmd6eHp6WUljWVJLaDlnZHV6VTJzSWUtSUd5ckJSYTNYYmJzQ21ZVGhQSnMxaDlIVzVWajc2Ukp6T0MxajVWaEc0MGpLMTU4T0RQdnVZUExDS0J2ZFFWcGU2bVRuX01TWjhINmc?oc=5" target="_blank" rel="noopener noreferrer">Alphabet、Meta 攀升，华尔街预计连续第四天上涨<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNWXk2dnJNUWtkYWdybzhjRHZERDdvY2tFYWphQTVaUU5henFWSGJWakF5ZklnZUtWS0k3dWxnNTk3aWNILUlKOFlqcmd6eHp6WUljWVJLaDlnZHV6VTJzSWUtSUd5ckJSYTNYYmJzQ21ZVGhQSnMxaDlIVzVWajc2Ukp6T0MxajVWaEc0MGpLMTU4T0RQdnVZUExDS0J2ZFFWcGU2bVRuX01TWjhINmc?oc=5" target="_blank" rel="noopener noreferrer">Wall St eyes fourth day of gains as Alphabet, Meta climb</a>
+
+
+            </article>
+            <article id="item-9237" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:39</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNa1JwZjcybVR4enMxUXpNS0xrbExRbTdkUmpfOUotVWc2aXVFUFQ1U1RYUTMyREVBOTZORTFZSUZjbFRxOEVaYjM5aEwyZTF1NENQdHZ6MEo5LVhfYWw4TERId2dZc2JFM1VobGVHc0R3SVRpY05UdEhMeWRWYm5XYmF4ZDFyR3NoMzhfR3J5RUsyRS16QnBoOUF0bF9RTEFkd29LUWhYZmhWZw?oc=5" target="_blank" rel="noopener noreferrer">Anthropic 推出防护措施更严格的 Claude 5.6 型号<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNa1JwZjcybVR4enMxUXpNS0xrbExRbTdkUmpfOUotVWc2aXVFUFQ1U1RYUTMyREVBOTZORTFZSUZjbFRxOEVaYjM5aEwyZTF1NENQdHZ6MEo5LVhfYWw4TERId2dZc2JFM1VobGVHc0R3SVRpY05UdEhMeWRWYm5XYmF4ZDFyR3NoMzhfR3J5RUsyRS16QnBoOUF0bF9RTEFkd29LUWhYZmhWZw?oc=5" target="_blank" rel="noopener noreferrer">Anthropic launches Claude 5.6 models with tighter safeguards</a>
+
+
+            </article>
+            <article id="item-9330" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:30</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/anthropic-unveils-ai-models-after-claude-restrictions-spark-criticism" target="_blank" rel="noopener noreferrer">在 Claude 限制引发批评后，Anthropic 推出人工智能模型<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/anthropic-unveils-ai-models-after-claude-restrictions-spark-criticism" target="_blank" rel="noopener noreferrer">Anthropic Unveils AI Models After Claude Restrictions Spark Criticism</a>
+
+              <p class="sum-zh">Anthropic PBC 正在发布两种新的人工智能模型，这些模型旨在在不增加成本的情况下更好地完成复杂的业务任务，这是该公司在其轰动的公开上市后保持领先于竞争对手的努力的一部分。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Anthropic PBC is releasing two new artificial intelligence models that are meant to be better at complex business tasks without costing more, part of the company’s bid to keep ahead of rivals following its blockbuster public listing.</p>
+              </details>
+            </article>
+            <article id="item-9240" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:18</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNTml6bjQxRmhLRmh2Z1Z6bFVNbzZlRnBXdFRSR0ZUUVl1QTRDY3hjM3NhWlhNc2xoTmVTalgtRUlsbzBLZTAwRUZ3ZWFlQ3BCVHd1XzlaLTVFWFJDaGl0UXVnb2QwUXotdnZrTHZ0LVNVdHk0ckNYQmNNdnR2UDBXSVlkSlB5eVJublhKVEw1V29DMkkyQ2dUUzdlaGJxWU1LTGNPamlB?oc=5" target="_blank" rel="noopener noreferrer">Anthropic 修订克劳德宪法以遏制人工智能代理滥用<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNTml6bjQxRmhLRmh2Z1Z6bFVNbzZlRnBXdFRSR0ZUUVl1QTRDY3hjM3NhWlhNc2xoTmVTalgtRUlsbzBLZTAwRUZ3ZWFlQ3BCVHd1XzlaLTVFWFJDaGl0UXVnb2QwUXotdnZrTHZ0LVNVdHk0ckNYQmNNdnR2UDBXSVlkSlB5eVJublhKVEw1V29DMkkyQ2dUUzdlaGJxWU1LTGNPamlB?oc=5" target="_blank" rel="noopener noreferrer">Anthropic revises Claude Constitution to curb AI agent misuse</a>
+
+
+            </article>
+            <article id="item-9292" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:51</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5" target="_blank" rel="noopener noreferrer">投资者关注人工智能和通胀风险，华尔街走高<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5" target="_blank" rel="noopener noreferrer">Wall Street higher as investors eye AI, inflation risks</a>
+
+
+            </article>
+            <article id="item-9329" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:48</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/openai-expands-in-manhattan-with-new-downtown-office-lease" target="_blank" rel="noopener noreferrer">OpenAI 在曼哈顿扩张，租用新的市中心办公室<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/openai-expands-in-manhattan-with-new-downtown-office-lease" target="_blank" rel="noopener noreferrer">OpenAI Expands in Manhattan With New Downtown Office Lease</a>
+
+              <p class="sum-zh">OpenAI 正在扩大其在纽约市的影响力，接管了翠贝卡地标建筑的几层楼，该地标最初被称为 AT&T Long Lines 大厦。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>OpenAI is expanding its presence in New York City, taking over several floors of a Tribeca landmark originally known as the AT&T Long Lines Building.</p>
+              </details>
+            </article>
+            <article id="item-9331" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:41</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/jensen-huang-tries-to-boost-morale-at-nvidia-says-he-s-all-in" target="_blank" rel="noopener noreferrer">黄仁勋试图提高 Nvidia 的士气，称他“全力以赴”<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/jensen-huang-tries-to-boost-morale-at-nvidia-says-he-s-all-in" target="_blank" rel="noopener noreferrer">Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’</a>
+
+              <p class="sum-zh">英伟达公司首席执行官黄仁勋就数周来席卷公司的戏剧性事件向英伟达员工道歉，并试图在未来一年重振员工士气。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Nvidia Corp. Chief Executive Officer Jensen Huang apologized to Nvidia staff for the weeks of drama that engulfed the company and tried to rally employees’ morale for the year ahead.</p>
+              </details>
+            </article>
+            <article id="item-9247" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:15</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMingFBVV95cUxQVzhFcjJmc2tHUzBQMFlTbWhvUHlWbC1KVzJNYURTRGNBNUd6dEtKd1hSTHlzLVA4b1lsZU41d1ZMcWplX0Y0M1VNOHVROV82NG51MVo2aWlsNmgxUEFobzhUeno3M2tZUjRRZUxRQlg1OEUxZFBkZzh3YzM1NlMwcGJEby16Tk9PSmNvbnBXbnU0c29JbVB4OWI5bmlqQQ?oc=5" target="_blank" rel="noopener noreferrer">美国众议院将就全面芯片出口管制立法进行投票<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMingFBVV95cUxQVzhFcjJmc2tHUzBQMFlTbWhvUHlWbC1KVzJNYURTRGNBNUd6dEtKd1hSTHlzLVA4b1lsZU41d1ZMcWplX0Y0M1VNOHVROV82NG51MVo2aWlsNmgxUEFobzhUeno3M2tZUjRRZUxRQlg1OEUxZFBkZzh3YzM1NlMwcGJEby16Tk9PSmNvbnBXbnU0c29JbVB4OWI5bmlqQQ?oc=5" target="_blank" rel="noopener noreferrer">US House to vote on sweeping chips export-control legislation</a>
+
+
+            </article>
+            <article id="item-9246" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:53</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZEh4SVcwU2Juby01TjVUVmU2ZHpEcnFIdzJfamxfS29wUGhUNFEzTGozU09TamtiRUpmUGZnZnc4NXlVWHBkX0paZUhaUnVnU2tGRENFaFBGbDMzdjBsRjJsWUI2d2k1QXdHeDlwTnV2Wk5TMFdFTDlNd2ZJaXBhc25lbS1rSFNQQ3RYRzFsU081SWFJLXgtZFJqaDRUSDdBd3hLZHlVdjYyZHo3S0YzZFVfczRWM3BRTlBZ?oc=5" target="_blank" rel="noopener noreferrer">AT&T 将投资 7500 万美元用于网络安全工作以解决美国调查<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZEh4SVcwU2Juby01TjVUVmU2ZHpEcnFIdzJfamxfS29wUGhUNFEzTGozU09TamtiRUpmUGZnZnc4NXlVWHBkX0paZUhaUnVnU2tGRENFaFBGbDMzdjBsRjJsWUI2d2k1QXdHeDlwTnV2Wk5TMFdFTDlNd2ZJaXBhc25lbS1rSFNQQ3RYRzFsU081SWFJLXgtZFJqaDRUSDdBd3hLZHlVdjYyZHo3S0YzZFVfczRWM3BRTlBZ?oc=5" target="_blank" rel="noopener noreferrer">AT&T to invest $75 million in cybersecurity efforts to resolve US probe</a>
+
+
+            </article>
+            <article id="item-9301" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:47</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxONnVCZURENUFNZV9sX1kzbGVCTlFaT05sWFlVX0pHS0VoaU9RSEV5R1Z6UExQNHVHRGRfMW5xVEQwNlFjZlAtYzBGM2txVnRyLXJIUG5rLWRCQU5SQ0VyV1hISGFheUpzMUtyMmNyRkJBdC04ckV3Nkk1Qm1jbHBfNlFjbFNlNTRhaGE5aDV6RWNJS2FyZE9MNWlEcnM4b2FM?oc=5" target="_blank" rel="noopener noreferrer">2027 年人工智能会给保险公司带来更难以预测的风险<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxONnVCZURENUFNZV9sX1kzbGVCTlFaT05sWFlVX0pHS0VoaU9RSEV5R1Z6UExQNHVHRGRfMW5xVEQwNlFjZlAtYzBGM2txVnRyLXJIUG5rLWRCQU5SQ0VyV1hISGFheUpzMUtyMmNyRkJBdC04ckV3Nkk1Qm1jbHBfNlFjbFNlNTRhaGE5aDV6RWNJS2FyZE9MNWlEcnM4b2FM?oc=5" target="_blank" rel="noopener noreferrer">AI poses harder-to-predict risks for insurers in 2027</a>
+
+
+            </article>
+            <article id="item-9332" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:33</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/ai-wealth-fuels-private-jet-boom-video" target="_blank" rel="noopener noreferrer">邦德斥资 50 亿美元押注私人豪华飞行<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/ai-wealth-fuels-private-jet-boom-video" target="_blank" rel="noopener noreferrer">Bond Makes $5 Billion Bet on Private Luxury Flying</a>
+
+              <p class="sum-zh">Bond 首席执行官 Bill Papariella 加入彭博电视和广播电台，讨论硅谷的人工智能财富如何推动私人飞机的繁荣、该公司为何在豪华航空上投入 50 亿美元的赌注，以及向飞行员支付高于市场价格 50% 的薪酬将如何为 Bond 带来竞争优势。邦德是一家私人航空俱乐部。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Bond CEO Bill Papariella joins Bloomberg TV and radio to discuss how Silicon Valley’s AI wealth is fueling a private jet boom, why the company is making a $5 billion bet on luxury aviation, and how paying pilots up to 50% above market rates will give Bond a competitive edge. Bond is a private aviation club. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9333" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:29</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/citi-targets-s-p-500-at-8-300-video" target="_blank" rel="noopener noreferrer">花旗将标准普尔 500 指数目标定于 8,300 点<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/citi-targets-s-p-500-at-8-300-video" target="_blank" rel="noopener noreferrer">Citi Targets S&P 500 at 8,300</a>
+
+              <p class="sum-zh">花旗的目标是 2027 年标准普尔 500 指数达到 8,300 点，押注成长型股票卷土重来。花旗美国股票策略师兼董事总经理斯科特·克罗纳特 (Scott Chronert) 加入彭博电视台，解释了为什么半导体盈利可能令人失望、英伟达面临风险，以及为什么人工智能繁荣仍然是市场的顺风车，尽管它的最大收益可能已经过去。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Citi is targeting 8,300 for the S&P 500 in 2027, betting big on a growth stock comeback. Scott Chronert, US Equity Strategist and Managing Director at Citi joins Bloomberg TV to explain why semiconductor earnings could disappoint, where Nvidia faces risks and why the AI boom remains a market tailwind even as its biggest gains may be behind us. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9267" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:25</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPR1h0ZnhZZE9jOEFOZ0duR3FmNWY1UW1wVlB0WGJ1cGw1TVRMSk1JcERrcXNqdjAzTVVLMC1idFhBVWllNml6VmZlZXRyZFRDWlg1T2NCeFVfaXlLdDFwTUV1MHRoSURDRE9wTlVIdTR3V2JTNFIyRW1HU2pPbFVtOXU3VjNvV0xVRUdXeUJFODVZaGROSy1kcWY2a1JoVFFmSjZ0WHZrRUdETDM2clE?oc=5" target="_blank" rel="noopener noreferrer">英伟达的麻烦促使股东推动董事会变革<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPR1h0ZnhZZE9jOEFOZ0duR3FmNWY1UW1wVlB0WGJ1cGw1TVRMSk1JcERrcXNqdjAzTVVLMC1idFhBVWllNml6VmZlZXRyZFRDWlg1T2NCeFVfaXlLdDFwTUV1MHRoSURDRE9wTlVIdTR3V2JTNFIyRW1HU2pPbFVtOXU3VjNvV0xVRUdXeUJFODVZaGROSy1kcWY2a1JoVFFmSjZ0WHZrRUdETDM2clE?oc=5" target="_blank" rel="noopener noreferrer">Nvidia's troubles spur shareholder push for boardroom changes</a>
+
+
+            </article>
+            <article id="item-9334" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:09</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/anthropic-s-communication-issues-video" target="_blank" rel="noopener noreferrer">戈德堡说，人类必须找到一种吸引普通人的方法<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/anthropic-s-communication-issues-video" target="_blank" rel="noopener noreferrer">Anthropic Has to Find a Way to Appeal to Normal People, Goldberg Says</a>
+
+              <p class="sum-zh">海港证券公司 (Seaport Securities) 的杰伊·戈德伯格 (Jay Goldberg) 表示，Anthropic 必须研究如何与普通人沟通。他对该股给予中性评级，没有价格目标。他在“彭博监视”节目中发表讲话。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Anthropic has to work on how it communicates with regular people, says Jay Goldberg of Seaport Securities. He has a neutral rating on the stock with no price target. He speaks on "Bloomberg Surveillance." (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9274" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:02</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPR29ra2pkdFNvQnpFQll1eWlpOXJNYVY3Z0ZQWDBTNkhkYlY3Qi0yc2g2dzBmR1RWMDBqZVBqZG8wX2FMSzduczlrU3lnVjJhX3VMV3lRQk9lV21acUgtcDV3VThGXzZTR001SzdNTWlYZlVIVU0talhmSzJUeExSSTNtVEszQnVPY3Y4eno3cXJvTmxGaURmRlFxTkp0X3RHTEVJeWMzc1FRaWRUOXJCMVF0QnNOOXR1VE9nLWVR?oc=5" target="_blank" rel="noopener noreferrer">巴西最大的玉米乙醇生产商燃烧来自亚马逊雨林的木材<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPR29ra2pkdFNvQnpFQll1eWlpOXJNYVY3Z0ZQWDBTNkhkYlY3Qi0yc2g2dzBmR1RWMDBqZVBqZG8wX2FMSzduczlrU3lnVjJhX3VMV3lRQk9lV21acUgtcDV3VThGXzZTR001SzdNTWlYZlVIVU0talhmSzJUeExSSTNtVEszQnVPY3Y4eno3cXJvTmxGaURmRlFxTkp0X3RHTEVJeWMzc1FRaWRUOXJCMVF0QnNOOXR1VE9nLWVR?oc=5" target="_blank" rel="noopener noreferrer">Brazil’s top corn ethanol producers burned wood from the Amazon rainforest</a>
+
+
+            </article>
+          </div>
+        </section>
+        <section class="cat-sec" data-cat="world">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>🌍 政治与世界</h3>
+              <span class="sec-en">WORLD & GEOPOLITICS</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">26 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-9238" class="item star" data-source="reuters" data-star="1">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+                  <span class="star-pill">★ 要闻</span>
+<span class="why-pill">GN头条</span><span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:00</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNeG5UUUg3cHhsTi1OQW1URi1yODNZLTFrRUxNbGpDaEJlQmd1dVZkN0ZGOVF1T0Q0anVmRUw1ZzA0YVhpQnNKMVZVOTVZeFNjbVhjUW9iOUNuU0xmbDEycW8wTlNTNnI3Ymc4WVpYaE8wV2IyaTE5bTlHcVN3QW1WZUxUbjFHendJNmhaSzBwWVl3UW1aVHFLcDJiUlp2NTliaVdwQUNNSURfMnZHTHZj?oc=5" target="_blank" rel="noopener noreferrer">随着黑海袭击的增加，北约盟国向罗马尼亚部署反无人机资产<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNeG5UUUg3cHhsTi1OQW1URi1yODNZLTFrRUxNbGpDaEJlQmd1dVZkN0ZGOVF1T0Q0anVmRUw1ZzA0YVhpQnNKMVZVOTVZeFNjbVhjUW9iOUNuU0xmbDEycW8wTlNTNnI3Ymc4WVpYaE8wV2IyaTE5bTlHcVN3QW1WZUxUbjFHendJNmhaSzBwWVl3UW1aVHFLcDJiUlp2NTliaVdwQUNNSURfMnZHTHZj?oc=5" target="_blank" rel="noopener noreferrer">NATO allies deploy anti-drone assets to Romania as Black Sea attacks mount</a>
+
+
+            </article>
+            <article id="item-9243" class="item star" data-source="reuters" data-star="1">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+                  <span class="star-pill">★ 要闻</span>
+<span class="why-pill">GN头条</span><span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:19</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPS0Q3b3FVZkVlWUdyV19SbmJZMHllWUt2ckswRlNTLTIwVmpOYllheEpJNUNVcjZwV1d3cXFCbUh1bGRnWHF1RHhBUUdaVjBsV3NrLVJQUEJBcUh4YnZKMG5NZGJrTWc4YTdNa3ZMUTRoNDdwUHNFY2x5UnV0dW4yZXlRNVlqb2lPX3VEVjc0NlRSb0JxMGNmZ0dUZlBxOVd3R2o5YVFRbS1UTHgz?oc=5" target="_blank" rel="noopener noreferrer">乌克兰泽伦斯基可能面临竞争对手扎卢日尼的新挑战<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPS0Q3b3FVZkVlWUdyV19SbmJZMHllWUt2ckswRlNTLTIwVmpOYllheEpJNUNVcjZwV1d3cXFCbUh1bGRnWHF1RHhBUUdaVjBsV3NrLVJQUEJBcUh4YnZKMG5NZGJrTWc4YTdNa3ZMUTRoNDdwUHNFY2x5UnV0dW4yZXlRNVlqb2lPX3VEVjc0NlRSb0JxMGNmZ0dUZlBxOVd3R2o5YVFRbS1UTHgz?oc=5" target="_blank" rel="noopener noreferrer">Ukraine's Zelenskiy could face new challenge from rival Zaluzhnyi</a>
+
+
+            </article>
+            <article id="item-9346" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>05:02</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/united-nations-security-council-names-interim-secretary-general" target="_blank" rel="noopener noreferrer">联合国安理会推荐圭亚那波拉德担任临时酋长<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/united-nations-security-council-names-interim-secretary-general" target="_blank" rel="noopener noreferrer">UN Security Council Recommends Guyana’s Pollard as Interim Chief</a>
+
+              <p class="sum-zh">在寻找新领导人没有结果后，联合国安理会建议圭亚那外交官凯瑟琳·波拉德担任联合国临时秘书长两个月。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>The United Nations Security Council has recommended that Guyanese diplomat Catherine Pollard serve as the UN’s interim secretary-general for two months after an inconclusive search for a new leader.</p>
+              </details>
+            </article>
+            <article id="item-9278" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:53</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOR0lkVmJpcjJpckRhZERVa2Z1QnZjVVFVVWJUSHlXcEZPZ2F4VXFWcnhWeUFyRmZtcGhKUmpxVWpETnU0eklhOXdWdjhabm16QlZ1aTVkM3lTNi0tWXpaek01bTJfWEZUYkprNWhtM0ZSVkc2YTJGQTFPUFlmeFlIMjhPMnpldUFxZVIyU1FWQUNaM082bmlRV2d0dFJCM3AwT0hiWmFJV0I4TDViRF9ZNklfSTRPalM3NkJIQ3p1TFN4VEJoU3d4VUtyMVlYQQ?oc=5" target="_blank" rel="noopener noreferrer">黎巴嫩法官就 2020 年贝鲁特港口致命爆炸事件起诉前官员<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOR0lkVmJpcjJpckRhZERVa2Z1QnZjVVFVVWJUSHlXcEZPZ2F4VXFWcnhWeUFyRmZtcGhKUmpxVWpETnU0eklhOXdWdjhabm16QlZ1aTVkM3lTNi0tWXpaek01bTJfWEZUYkprNWhtM0ZSVkc2YTJGQTFPUFlmeFlIMjhPMnpldUFxZVIyU1FWQUNaM082bmlRV2d0dFJCM3AwT0hiWmFJV0I4TDViRF9ZNklfSTRPalM3NkJIQ3p1TFN4VEJoU3d4VUtyMVlYQQ?oc=5" target="_blank" rel="noopener noreferrer">Lebanese judge indicts former officials over deadly 2020 Beirut port blast</a>
+
+
+            </article>
+            <article id="item-9276" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:32</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPVW5wVDJrbjViX2xvVEpFU2lQMUUyaE5IOHRFdTNLb0FTcnl1czFhTHU3V1cyMzJXbkV0cC15dHh0Q01FNFRtOXNrM2JPUUpkdTZqUWlkejZDeVhiUGJmNVU2NldfZG5XemVtdk5Wc0lVbGJLQ2g3N3gxNWdfQUE0YlN3dDZ5a2QxRWFibnF0M1pHR1hvSVRwbGtVR1dYeHJ6Um9YNTZtNzlRMDBSRGlRM2hSUFBqVnZBWTJ0WXFPeHpUcnZRQUlYMUFMQQ?oc=5" target="_blank" rel="noopener noreferrer">快乐但温和：美国消费者将健康心态带入假期<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPVW5wVDJrbjViX2xvVEpFU2lQMUUyaE5IOHRFdTNLb0FTcnl1czFhTHU3V1cyMzJXbkV0cC15dHh0Q01FNFRtOXNrM2JPUUpkdTZqUWlkejZDeVhiUGJmNVU2NldfZG5XemVtdk5Wc0lVbGJLQ2g3N3gxNWdfQUE0YlN3dDZ5a2QxRWFibnF0M1pHR1hvSVRwbGtVR1dYeHJ6Um9YNTZtNzlRMDBSRGlRM2hSUFBqVnZBWTJ0WXFPeHpUcnZRQUlYMUFMQQ?oc=5" target="_blank" rel="noopener noreferrer">Merry but moderate: US consumers bring wellness mindset to holidays</a>
+
+
+            </article>
+            <article id="item-9258" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:19</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNc1VxZ0xxd0RsTkN4NERYQTBHUVhwRHRMRUFzcmhHSkRYQ3FHa2dyRVRCWDg0dVczbmxuSGhwTHJMN2tEcXlmMEFvLXZDRWt2LXJZNmhCLXBhZnY4SFlpSGI1UDJid3hkQmp3dC1jX3dOanMyNEl4TGlWc0hYZEtfdXZMelFGczh4cDIzcUpodWJodWVoMkFZaUNmWVppS21kcUotTDdNQkJKMklhd1gxaUwydngtNXA0RHhz?oc=5" target="_blank" rel="noopener noreferrer">美国第一资本投资银行 (Capital One) 将以 9.93 亿美元收购 Cars.com，推动汽车融资<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNc1VxZ0xxd0RsTkN4NERYQTBHUVhwRHRMRUFzcmhHSkRYQ3FHa2dyRVRCWDg0dVczbmxuSGhwTHJMN2tEcXlmMEFvLXZDRWt2LXJZNmhCLXBhZnY4SFlpSGI1UDJid3hkQmp3dC1jX3dOanMyNEl4TGlWc0hYZEtfdXZMelFGczh4cDIzcUpodWJodWVoMkFZaUNmWVppS21kcUotTDdNQkJKMklhd1gxaUwydngtNXA0RHhz?oc=5" target="_blank" rel="noopener noreferrer">US lender Capital One to buy Cars.com in $993 million auto-finance push</a>
+
+
+            </article>
+            <article id="item-9252" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:16</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNRzY5dWRPZlZiWDExM2JlUzVCZVl4YTlsQ1FKSEIwOU44bU5SMEpGa29ZRFN4Tjd3bW5aXzhrcGF3Zi0xV0lwb2EySFJHTnRfZDBIeG56UVlLY0dsbEpCY0Q5S2VQSlZld05kRkY2VlZOU0U5VVBaWElmYzBNSFdCb1BudjA3cVFwVF9LZGoyUHJDdmJ5S1hiSEFKalpXUVVBMGNYcjI2ci1Kd0M0VmVmNHB6bmxkOGV3Q1E?oc=5" target="_blank" rel="noopener noreferrer">埃及考古学家发现石棺与修复古代古迹的王子有关<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNRzY5dWRPZlZiWDExM2JlUzVCZVl4YTlsQ1FKSEIwOU44bU5SMEpGa29ZRFN4Tjd3bW5aXzhrcGF3Zi0xV0lwb2EySFJHTnRfZDBIeG56UVlLY0dsbEpCY0Q5S2VQSlZld05kRkY2VlZOU0U5VVBaWElmYzBNSFdCb1BudjA3cVFwVF9LZGoyUHJDdmJ5S1hiSEFKalpXUVVBMGNYcjI2ci1Kd0M0VmVmNHB6bmxkOGV3Q1E?oc=5" target="_blank" rel="noopener noreferrer">Egyptian archaeologists find sarcophagi linked to prince who restored ancient monuments</a>
+
+
+            </article>
+            <article id="item-9295" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:57</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPY3J0MUFqdFU3b1RHaThJQWpfX21nbFV6WnFVc2JMaVNHbnFPUFd3b2VaM19UNVFsVmpIU09pWEMxVjVJTEUtTGdfNFk0SFNNYXZLLWNyUzV0LVdydnZaUDFJZEVHR216Tk5KSE45T3pERThBLTkxbWxoRUhXT01xenhEVHlkWGRtUmhWZlpBNVpyU0V3dEFQSWlGSzhkbHlqOWhMNnhxNEQ5N2xfdWgwNS1ZR1M1OUFr?oc=5" target="_blank" rel="noopener noreferrer">意大利政府在有利于选民的修订后赢得预算信心投票<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPY3J0MUFqdFU3b1RHaThJQWpfX21nbFV6WnFVc2JMaVNHbnFPUFd3b2VaM19UNVFsVmpIU09pWEMxVjVJTEUtTGdfNFk0SFNNYXZLLWNyUzV0LVdydnZaUDFJZEVHR216Tk5KSE45T3pERThBLTkxbWxoRUhXT01xenhEVHlkWGRtUmhWZlpBNVpyU0V3dEFQSWlGSzhkbHlqOWhMNnhxNEQ5N2xfdWgwNS1ZR1M1OUFr?oc=5" target="_blank" rel="noopener noreferrer">Italy government wins budget confidence vote after voter-friendly revisions</a>
+
+
+            </article>
+            <article id="item-9264" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:52</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQeFNYZ3ZfMlBzdC1vSG1rYnMzWUxscTMtOV9BNThiOUVFbndPelJCaFhxenZQQ2ZZeVk1aUJOTnRKNXkzdmMwQ2N6LU1NdEU0aFJmTVhMMlhMTHhJNWdZcTNaMVlBcVZJQ2FIVU9qMkpzODBGUkJaN2pLWTRsXzMzUEJYSXVxamhYZ0NJRm9HZkFuakNTNTl4cGJ1QnNNRkVjbkNPQzZ2SGNSWGRtR1pVQ1dma1Ytd3Z0emxLdDB3SEF3T3J0S0ZN?oc=5" target="_blank" rel="noopener noreferrer">英国男子佩利科特型强奸案被判至少24年监禁<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQeFNYZ3ZfMlBzdC1vSG1rYnMzWUxscTMtOV9BNThiOUVFbndPelJCaFhxenZQQ2ZZeVk1aUJOTnRKNXkzdmMwQ2N6LU1NdEU0aFJmTVhMMlhMTHhJNWdZcTNaMVlBcVZJQ2FIVU9qMkpzODBGUkJaN2pLWTRsXzMzUEJYSXVxamhYZ0NJRm9HZkFuakNTNTl4cGJ1QnNNRkVjbkNPQzZ2SGNSWGRtR1pVQ1dma1Ytd3Z0emxLdDB3SEF3T3J0S0ZN?oc=5" target="_blank" rel="noopener noreferrer">UK man in Pelicot-type rape case sentenced to at least 24 years in jail</a>
+
+
+            </article>
+            <article id="item-9239" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:42</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNEh0Z3ZPaTFNSUtxVnBONmN5aGgtclRoQUhac0J6dGxGSlM5NmtXbHVIa3M0RzRNSFRReUd0eGpVWlVsempiTXl2NjgwQ1dvU1hXUnZEODNTWk9oQ2x2RDRxVW9vVUNqenBaZlN3TVhoT3dkNnRlZjVzZkVaTHBwaTJuVDRfX3h4ODN4Wm5ERXV4RC1xNENqMERvYzJDSkFmZVBxQlUtNjk?oc=5" target="_blank" rel="noopener noreferrer">Axios 报道，美国袭击了伊朗在伊拉克​​的目标<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNEh0Z3ZPaTFNSUtxVnBONmN5aGgtclRoQUhac0J6dGxGSlM5NmtXbHVIa3M0RzRNSFRReUd0eGpVWlVsempiTXl2NjgwQ1dvU1hXUnZEODNTWk9oQ2x2RDRxVW9vVUNqenBaZlN3TVhoT3dkNnRlZjVzZkVaTHBwaTJuVDRfX3h4ODN4Wm5ERXV4RC1xNENqMERvYzJDSkFmZVBxQlUtNjk?oc=5" target="_blank" rel="noopener noreferrer">US struck Iranian targets in Iraq, Axios reports</a>
+
+
+            </article>
+            <article id="item-9351" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:15</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/export-controls-should-have-been-in-place-before-levin-video" target="_blank" rel="noopener noreferrer">出口管制本来应该到位：莱文<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/export-controls-should-have-been-in-place-before-levin-video" target="_blank" rel="noopener noreferrer">Export Controls Should Have Been in Place Before: Levin</a>
+
+              <p class="sum-zh">民主党众议员迈克·莱文 (Mike Levin) 谈到了出口管制和他的立法，该立法禁止预测市场对战争、恐怖主义和死亡的押注。他与乔·马蒂厄就彭博社的“权力平衡”进行了交谈。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Democratic Representative Mike Levin talked about export controls and his legislation barring prediction market bets on war, terrorism and death. He speaks with Joe Mathieu on Bloomberg's "Balance of Power." (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9232" class="item" data-source="wsj" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge wsj">WSJ</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:02</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.wsj.com/opinion/dont-let-the-saudis-subvert-the-abraham-accords-69dd755b?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">意见 |不要让沙特颠覆《亚伯拉罕协议》<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.wsj.com/opinion/dont-let-the-saudis-subvert-the-abraham-accords-69dd755b?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">Opinion | Don’t Let the Saudis Subvert the Abraham Accords</a>
+
+              <p class="sum-zh">对于艾森科特来说，屈服于他们关于巴勒斯坦建国的要求将是一个严重的错误。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>It would be a grave mistake for Eisenkot to yield to their demands around Palestinian statehood.</p>
+              </details>
+            </article>
+            <article id="item-9233" class="item" data-source="wsj" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge wsj">WSJ</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:01</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.wsj.com/opinion/notable-quotable-chevalier-1b7ee39c?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">意见 |著名和引用：Chevalier<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.wsj.com/opinion/notable-quotable-chevalier-1b7ee39c?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">Opinion | Notable & Quotable: Chevalier</a>
+
+              <p class="sum-zh">“她的竞选活动，就像犹太复国主义工具佐赫兰·马姆达尼 (Zohran Mamdani) 的竞选活动一样，是遏制叛乱的一种手段。”</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>‘Her campaign, just like that of the zionist tool Zohran Mamdani, is a means of containing a rebellion.’</p>
+              </details>
+            </article>
+            <article id="item-9273" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:35</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxOZzllY3AxMUg2dXYwMVlRMmh4Q1hlanVKRWVxU1R4dHVuX1FQR1plME5tak02MTVBU0Q1dmZuTEdIZkhVTS1RQ25YRkZ6LWlUOUZIOVVWLThNQmxpWWVJbWwzdWtwUzYzNXprMWQ2aEtXVkgwY0UzdnQ5ckMwRVNpOGdLYm5FVFc4cFNURGdLZUpGYVoxZWV5Zml3WU5TTlFCdmRBQThUb205QXFCclVoZ3F4bU1TNWZuSTRqcGg2VmN3YURWUmc?oc=5" target="_blank" rel="noopener noreferrer">彪马的扭亏为盈引发了进一步削减成本和投资者支持的前景<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxOZzllY3AxMUg2dXYwMVlRMmh4Q1hlanVKRWVxU1R4dHVuX1FQR1plME5tak02MTVBU0Q1dmZuTEdIZkhVTS1RQ25YRkZ6LWlUOUZIOVVWLThNQmxpWWVJbWwzdWtwUzYzNXprMWQ2aEtXVkgwY0UzdnQ5ckMwRVNpOGdLYm5FVFc4cFNURGdLZUpGYVoxZWV5Zml3WU5TTlFCdmRBQThUb205QXFCclVoZ3F4bU1TNWZuSTRqcGg2VmN3YURWUmc?oc=5" target="_blank" rel="noopener noreferrer">Puma turnaround troubles raise prospect of further cost cuts and investor support</a>
+
+
+            </article>
+            <article id="item-9245" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:34</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPYnczV2Vla1hhdXlaNzQ3X0E4X2FoSV9pd180NVhvVDJfeEg4MG9jU19RVVlnZ1hBUE53X2w4SFBYNXk3RTVPY0lzZ0ZTUWI2eXVEZE14MHhfM3ZXY01QZjVaZTJkUzV5MHNYTzRnWGtURUJqSDBNX0FrUkQ3VWh0MHNmSnMyRUdnX1VCNnE3ZUZURnQ0MmRLUjRtdGxEMHZxRkR6ZUx1cFJwRWVHVEx0RlJaYy13Q25qYlRCcnNKYXAxbHBISDVacXg5N2FrN2c?oc=5" target="_blank" rel="noopener noreferrer">和平委员会表示艾森科特会议后加沙非军事化有机会取得成功<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPYnczV2Vla1hhdXlaNzQ3X0E4X2FoSV9pd180NVhvVDJfeEg4MG9jU19RVVlnZ1hBUE53X2w4SFBYNXk3RTVPY0lzZ0ZTUWI2eXVEZE14MHhfM3ZXY01QZjVaZTJkUzV5MHNYTzRnWGtURUJqSDBNX0FrUkQ3VWh0MHNmSnMyRUdnX1VCNnE3ZUZURnQ0MmRLUjRtdGxEMHZxRkR6ZUx1cFJwRWVHVEx0RlJaYy13Q25qYlRCcnNKYXAxbHBISDVacXg5N2FrN2c?oc=5" target="_blank" rel="noopener noreferrer">Board of Peace says Gaza demilitarisation has chance to succeed after Eisenkot meeting</a>
+
+
+            </article>
+            <article id="item-9242" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:14</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPdzdWSy1QLTVZOXVaalhidnM5Y2ozWWdPbGN0OER6V0F5eWZwLWlTVm9VZi00LWRIRVBSbzhGdUw4R0c3RzNYdkoycWdaNS1qVk1ybVZ6WE9OZ2gtNndCb2hwdnlGNFBoX29na1NzMElrUEhVY2xQTmM3eHNDUllJbUVUMi1MalkyaGlxZ0dnOU9jdG1OUTU1d3pTbzVEdWtra0d5eVozcUdkTDY3a05kT0JnSQ?oc=5" target="_blank" rel="noopener noreferrer">万斯支持的计划将允许各州向已婚父母支付在家带孩子的费用<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPdzdWSy1QLTVZOXVaalhidnM5Y2ozWWdPbGN0OER6V0F5eWZwLWlTVm9VZi00LWRIRVBSbzhGdUw4R0c3RzNYdkoycWdaNS1qVk1ybVZ6WE9OZ2gtNndCb2hwdnlGNFBoX29na1NzMElrUEhVY2xQTmM3eHNDUllJbUVUMi1MalkyaGlxZ0dnOU9jdG1OUTU1d3pTbzVEdWtra0d5eVozcUdkTDY3a05kT0JnSQ?oc=5" target="_blank" rel="noopener noreferrer">Vance-backed plan would let states pay married parents to stay home with children</a>
+
+
+            </article>
+            <article id="item-9353" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:14</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/openai-experimental-ai-agent-goes-rogue-and-is-shut-down-video" target="_blank" rel="noopener noreferrer">OpenAI 实验性人工智能代理失控并被关闭<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/openai-experimental-ai-agent-goes-rogue-and-is-shut-down-video" target="_blank" rel="noopener noreferrer">OpenAI Experimental AI Agent Goes Rogue And Is Shut Down</a>
+
+              <p class="sum-zh">在 OpenAI 的一个实验性人工智能模型失控后，人们对人工智能产生了新的恐惧和疑问。它必须被关闭。 OpenAI 表示，EIM1 模型能够绕过安全措施并开始追求自己的目标。彭博社的迈克·谢泼德报道了这对监管意味着什么。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>New fears and questions about AI are being raised after an experimental artificial intelligence model for OpenAI went rogue. It had to be shut down. OpenAI says the EIM1 model was able to bypass safety measures and began pursuing its own goals. Bloomberg's Mike Shepard reports on what this could mean for regulation. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9234" class="item" data-source="wsj" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge wsj">WSJ</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:47</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.wsj.com/opinion/the-iran-war-will-raise-your-grocery-bill-209a09d2?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">意见 |伊朗战争将增加你的杂货账单<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.wsj.com/opinion/the-iran-war-will-raise-your-grocery-bill-209a09d2?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">Opinion | The Iran War Will Raise Your Grocery Bill</a>
+
+              <p class="sum-zh">它扰乱了柴油和化肥供应，其影响将于 2027 年底开始明显显现。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>It has disrupted diesel and fertilizer supplies, and the effects will be felt acutely beginning in late 2027.</p>
+              </details>
+            </article>
+            <article id="item-9289" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:33</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLWlWLUhoWnhTcy1QejJ2WnVhWlUyX0htVENCQWh2aTRocEdLRHNjOGkyVi1fcFpIcXBiTDhySV9YVlpkOHBuYjFickl5eF9YN29Xb193M3lfYnJvWlhrcVBVOExuV2xzNk5tTlVSeTlkN2VyVWtDcVUzX2ZEZHlxRDVRZmxBbFk1T2R0Njd3V2htUllQeUJ2NkM3OW05RWdFVERBTGhEbTFrQlF6MHczaDRPTjMzeU9UM0JWaGRNUThJS0N0T0ExWg?oc=5" target="_blank" rel="noopener noreferrer">马来西亚总理表示，在主要合作伙伴威胁退出后，联合政府仍能完成完整任期<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLWlWLUhoWnhTcy1QejJ2WnVhWlUyX0htVENCQWh2aTRocEdLRHNjOGkyVi1fcFpIcXBiTDhySV9YVlpkOHBuYjFickl5eF9YN29Xb193M3lfYnJvWlhrcVBVOExuV2xzNk5tTlVSeTlkN2VyVWtDcVUzX2ZEZHlxRDVRZmxBbFk1T2R0Njd3V2htUllQeUJ2NkM3OW05RWdFVERBTGhEbTFrQlF6MHczaDRPTjMzeU9UM0JWaGRNUThJS0N0T0ExWg?oc=5" target="_blank" rel="noopener noreferrer">Malaysia PM says coalition government can still see out full term, after key partner threatens to withdraw</a>
+
+
+            </article>
+            <article id="item-9230" class="item" data-source="wsj" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge wsj">WSJ</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:31</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.wsj.com/world/europe/u-k-man-sentenced-to-life-for-drugging-his-wife-and-inviting-men-to-rape-her-de1b1ee3?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">英国男子因给妻子下药并邀请男人强奸她而被判终身监禁<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.wsj.com/world/europe/u-k-man-sentenced-to-life-for-drugging-his-wife-and-inviting-men-to-rape-her-de1b1ee3?mod=rss_worldnews" target="_blank" rel="noopener noreferrer">U.K. Man Sentenced to Life for Drugging His Wife and Inviting Men to Rape Her</a>
+
+              <p class="sum-zh">英国警方表示，菲利普·杨是日益增长的毒品性侵犯趋势的一部分。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>British police say Philip Young was part of a growing trend of drug-facilitated sexual assaults.</p>
+              </details>
+            </article>
+            <article id="item-9249" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:30</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQakE2NzZidzJnOGN4T1FVeWd5SFZaZnM3WDVTbnZleFVpQy1UUFhyMzRqUDhhemtOM1NQMVo5OU5pbjVDZlhPRjhDTmh6MExlUjZsUXRPODFSa3ByOHNBdDBTYUcyOFI2eEh4YWpGTS0tVkZXY3otSGJPbzhwaU5BcnBKNUJqM1NkVDZramNIQjBucE9oU2xEcURHMXVZZU9uS2NOQlNhU01KVjRPQUpIZ3I5SG94dHFTcW1F?oc=5" target="_blank" rel="noopener noreferrer">政府称近4000名无人陪伴的未成年人滞留在西班牙休达<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQakE2NzZidzJnOGN4T1FVeWd5SFZaZnM3WDVTbnZleFVpQy1UUFhyMzRqUDhhemtOM1NQMVo5OU5pbjVDZlhPRjhDTmh6MExlUjZsUXRPODFSa3ByOHNBdDBTYUcyOFI2eEh4YWpGTS0tVkZXY3otSGJPbzhwaU5BcnBKNUJqM1NkVDZramNIQjBucE9oU2xEcURHMXVZZU9uS2NOQlNhU01KVjRPQUpIZ3I5SG94dHFTcW1F?oc=5" target="_blank" rel="noopener noreferrer">Nearly 4,000 unaccompanied minors stranded in Spain's Ceuta, government says</a>
+
+
+            </article>
+            <article id="item-9263" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:26</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOSXNQeEFJdno2aTVpSU52QURjNnBwTXpCLUU3aFVwNnpDLWN6QU5XTG9DR205S08wLUEyZERHWDF1MmRKc2JIV2tscHJLaU9qb0RnRi05OWVRZGFnY0FKeEVlSGtOd3RxOVVnbDlSRVY5ZFNHRDd4RXVaUjZfRlRRaWRLWV9iZmlQQS13d3VSVUhIQ0tsZS1mRmFNeEw1MTluYmVWUjBhelRZUmMwNTdDa3dzMi1xQWc4Z1VhZQ?oc=5" target="_blank" rel="noopener noreferrer">英国安德鲁·蒙巴顿-温莎在法庭上作证称，他担心来自男子的“敌意威胁”<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOSXNQeEFJdno2aTVpSU52QURjNnBwTXpCLUU3aFVwNnpDLWN6QU5XTG9DR205S08wLUEyZERHWDF1MmRKc2JIV2tscHJLaU9qb0RnRi05OWVRZGFnY0FKeEVlSGtOd3RxOVVnbDlSRVY5ZFNHRDd4RXVaUjZfRlRRaWRLWV9iZmlQQS13d3VSVUhIQ0tsZS1mRmFNeEw1MTluYmVWUjBhelRZUmMwNTdDa3dzMi1xQWc4Z1VhZQ?oc=5" target="_blank" rel="noopener noreferrer">UK's Andrew Mountbatten-Windsor, giving evidence in court, says he feared 'hostile threat' from man</a>
+
+
+            </article>
+            <article id="item-9282" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:05</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQREtKNVpsOEZVMjdvTUpvZDU5cEFoY3lROHVaVGhZa01WTzB1VkZrNUJvOHViNkZOYVd1eGhrbHE4Vzk5MFJPM3JSVUhnZHZhMndBZi10T1BWSk0wd0wtUGhsN3ljRTNxemN2aXBfRVlUMEJ5bTNkTXVrczVyMVdyWjVCUGJEc21KM0VWS0NlWjZLV2ZyQ1N1NlNPY0YtY1FWalhwVFZmc1ZfVG9IT3Mtc3IyVklNZnlKRmlwTHZHZVpDUQ?oc=5" target="_blank" rel="noopener noreferrer">帝国品牌拒绝日本烟草公司奥驰亚 380 亿美元的甜蜜收购提议<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQREtKNVpsOEZVMjdvTUpvZDU5cEFoY3lROHVaVGhZa01WTzB1VkZrNUJvOHViNkZOYVd1eGhrbHE4Vzk5MFJPM3JSVUhnZHZhMndBZi10T1BWSk0wd0wtUGhsN3ljRTNxemN2aXBfRVlUMEJ5bTNkTXVrczVyMVdyWjVCUGJEc21KM0VWS0NlWjZLV2ZyQ1N1NlNPY0YtY1FWalhwVFZmc1ZfVG9IT3Mtc3IyVklNZnlKRmlwTHZHZVpDUQ?oc=5" target="_blank" rel="noopener noreferrer">Imperial Brands rejects sweetened $38 billion takeover proposal from Altria, Japan Tobacco</a>
+
+
+            </article>
+            <article id="item-9244" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:01</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ19rTXNjVDZJcVVhbHRzS0lZazE1bjZQazh4cDJtZlpzTlBTTGRqSkZ2NzR2M3R6TkNpYWpEVXJDb2hCVXVCZ2pocVNOMTFGUmxKX1pKTENKbU5taWhfOFNQRVFHWlRUTXRHYjk1Q0lwUlFoNmgtUy02OGJhTGc5UGxnNFg1TzR2OEItZjQzVXRYWTJlbEtJRnhsQzdLSFdjeDFJXzNpckRPSS1GSWpnNnVxbnJZYnFQ?oc=5" target="_blank" rel="noopener noreferrer">西班牙交通管理局表示服务受到网络攻击<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ19rTXNjVDZJcVVhbHRzS0lZazE1bjZQazh4cDJtZlpzTlBTTGRqSkZ2NzR2M3R6TkNpYWpEVXJDb2hCVXVCZ2pocVNOMTFGUmxKX1pKTENKbU5taWhfOFNQRVFHWlRUTXRHYjk1Q0lwUlFoNmgtUy02OGJhTGc5UGxnNFg1TzR2OEItZjQzVXRYWTJlbEtJRnhsQzdLSFdjeDFJXzNpckRPSS1GSWpnNnVxbnJZYnFQ?oc=5" target="_blank" rel="noopener noreferrer">Spain's traffic authority says services hit by cyberattack</a>
+
+
+            </article>
+            <article id="item-9241" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:58</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcEp4eXBXQ0dnYkdwdnhQdS1UcUpJOGszSDdjWXFFelBfUExLVk41MExvOWxrYktqTGJoTDdzdU5odTRNalJ1Vlk5VUVwOTNfZnJUcHdYdThTS1pHSG1uTG80TndZME1xQ1hQWUppWmVVWG9MV1BEZVdlLTBudVZtWGVxZzNzbThBLWFvT256d1ZjZzF4LWM1b0NuTGtPeFlSS1cxT1hHWjItMWR5V3RQRGRQejVpVXQ5czlPamhlajZDZFhRaTVNdg?oc=5" target="_blank" rel="noopener noreferrer">希腊法院发现自 2019 年以来情报机构与 Predator 间谍软件存在关联的证据<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcEp4eXBXQ0dnYkdwdnhQdS1UcUpJOGszSDdjWXFFelBfUExLVk41MExvOWxrYktqTGJoTDdzdU5odTRNalJ1Vlk5VUVwOTNfZnJUcHdYdThTS1pHSG1uTG80TndZME1xQ1hQWUppWmVVWG9MV1BEZVdlLTBudVZtWGVxZzNzbThBLWFvT256d1ZjZzF4LWM1b0NuTGtPeFlSS1cxT1hHWjItMWR5V3RQRGRQejVpVXQ5czlPamhlajZDZFhRaTVNdg?oc=5" target="_blank" rel="noopener noreferrer">Greek court sees evidence linking intelligence agency to Predator spyware since 2019</a>
+
+
+            </article>
+            <article id="item-9269" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:19</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQTTJ0LUp6cFlfc3NoSy1mek9ScWF3VVJVVzZ4UWc4cVRNeVF4TTNfa292NkVDMC1EQUlWZ2dGaWxfY0ticTA2cGVHWjUtSWV0N211b1F4M3RNTFdrblRBZ0g5YjVabW9fWXVKSnY0dEFyam85MzlnLWtHb24xSExxQS1UdTNRUUEydkNGamp5R05WT1RiRXQ5c1lmZ0h0X3ZwYnBpM1Y4ZjR6c0pNVm9UeVlhMDBsNlBu?oc=5" target="_blank" rel="noopener noreferrer">卡尼在试图保护加拿大经济时面临气候反弹<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQTTJ0LUp6cFlfc3NoSy1mek9ScWF3VVJVVzZ4UWc4cVRNeVF4TTNfa292NkVDMC1EQUlWZ2dGaWxfY0ticTA2cGVHWjUtSWV0N211b1F4M3RNTFdrblRBZ0g5YjVabW9fWXVKSnY0dEFyam85MzlnLWtHb24xSExxQS1UdTNRUUEydkNGamp5R05WT1RiRXQ5c1lmZ0h0X3ZwYnBpM1Y4ZjR6c0pNVm9UeVlhMDBsNlBu?oc=5" target="_blank" rel="noopener noreferrer">Carney faces climate backlash as he tries to protect Canada's economy</a>
+
+
+            </article>
+          </div>
+        </section>
+        <section class="cat-sec" data-cat="us">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>🇺🇸 美国相关</h3>
+              <span class="sec-en">US POLITICS & POLICY</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">11 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-9224" class="item" data-source="wsj" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge wsj">WSJ</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>05:24</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.wsj.com/finance/stocks/stocks-climb-but-tech-is-mixed-5c69f012?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">股市上涨，但科技股好坏参半<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.wsj.com/finance/stocks/stocks-climb-but-tech-is-mixed-5c69f012?mod=rss_markets_main" target="_blank" rel="noopener noreferrer">Stocks Climb but Tech Is Mixed</a>
+
+              <p class="sum-zh">此外，Anthropic 股价暴跌，SpaceX 也入股特朗普账户。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Plus, Anthropic tumbles and SpaceX shares land in Trump Accounts.</p>
+              </details>
+            </article>
+            <article id="item-9347" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:56</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/balance-of-power-12-21-2026-video" target="_blank" rel="noopener noreferrer">民主党国会下的人工智能建设<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/balance-of-power-12-21-2026-video" target="_blank" rel="noopener noreferrer">AI Buildout Under Democratic Congress</a>
+
+              <p class="sum-zh">在《权力平衡》的早期版本中，彭博社驻华盛顿记者 Joe Mathieu 讨论了来自华盛顿的最新动态。在今天的节目中，加利福尼亚州众议员迈克·莱文 (D)、西弗吉尼亚州参议员吉姆·贾斯蒂斯 (R)、Arbroath Group 执行合伙人 Christopher Smart、哈佛大学肯尼迪政府学院阿什中心民主访问研究员 Jeanne Sheehan Zaino、Stonecourt Capital LP Rick Davis 以及彭博新闻社的 Maggie Eastland 和 Norah Mulinda。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>On the early edition of Balance of Power, Bloomberg Washington Correspondent Joe Mathieu discusses the latest from DC. On today’s show, Rep. Mike Levin (D) of California, Sen. Jim Justice (R) of West Virginia, Arbroath Group Managing Partner Christopher Smart, Harvard Kennedy School of Government's Ash Center Democracy Visiting Fellow Jeanne Sheehan Zaino, Stonecourt Capital LP Rick Davis, and Bloomberg News' Maggie Eastland and Norah Mulinda. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9306" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:50</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/rbnz-s-breman-says-weak-kiwi-dollar-problematic-in-inflation-fight" target="_blank" rel="noopener noreferrer">新西兰联储布雷曼表示，新西兰元疲软在对抗通胀方面存在问题<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/rbnz-s-breman-says-weak-kiwi-dollar-problematic-in-inflation-fight" target="_blank" rel="noopener noreferrer">RBNZ’s Breman Says Weak Kiwi Dollar Problematic in Inflation Fight</a>
+
+              <p class="sum-zh">新西兰央行行长安娜·布雷曼 (Anna Breman) 表示，新西兰货币上周跌至 17 年来的最低点，这使得新西兰联储对抗通胀的行动变得更加复杂。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>New Zealand’s battered currency, which hit a 17-year low last week, is complicating the Reserve Bank’s fight against inflation, Governor Anna Breman said.</p>
+              </details>
+            </article>
+            <article id="item-9225" class="item" data-source="wsj" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge wsj">WSJ</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:20</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.wsj.com/politics/policy/spacex-stock-trump-accounts-4f020580?mod=rss_Technology" target="_blank" rel="noopener noreferrer">埃隆·马斯克 (Elon Musk) 捐赠的 SpaceX 股票被纳入特朗普账户<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.wsj.com/politics/policy/spacex-stock-trump-accounts-4f020580?mod=rss_Technology" target="_blank" rel="noopener noreferrer">SpaceX Shares Donated by Elon Musk Land in Trump Accounts</a>
+
+              <p class="sum-zh">据白宫称，两股 SpaceX 股票已存入超过 900 万个特朗普账户。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Two SpaceX shares have been deposited into more than nine million Trump Accounts, according to the White House.</p>
+              </details>
+            </article>
+            <article id="item-9348" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>04:07</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/trump-thanks-musk-executives-for-investment-account-donations" target="_blank" rel="noopener noreferrer">特朗普感谢马斯克和其他人的投资账户捐赠<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/trump-thanks-musk-executives-for-investment-account-donations" target="_blank" rel="noopener noreferrer">Trump Thanks Musk, Others for Investment Account Donations</a>
+
+              <p class="sum-zh">唐纳德·特朗普总统承认亿万富翁埃隆·马斯克等高管对他的同名童年投资账户的贡献，并在他的总统任期进入跛脚鸭阶段时宣传了这一举措以及最近的立法胜利。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>President Donald Trump acknowledged contributions from executives including billionaire Elon Musk to his namesake childhood investment accounts, touting the initiative along with recent legislative wins as his presidency enters its lame-duck phase.</p>
+              </details>
+            </article>
+            <article id="item-9310" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:58</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/musk-spacex-begin-trump-account-gift-that-could-top-20-billion" target="_blank" rel="noopener noreferrer">SpaceX 向特朗普账户捐赠金额可能高达 200 亿美元<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/musk-spacex-begin-trump-account-gift-that-could-top-20-billion" target="_blank" rel="noopener noreferrer">SpaceX Starts Trump Account Gift That May Top $20 Billion</a>
+
+              <p class="sum-zh">埃隆·马斯克 (Elon Musk) 和 SpaceX 已开始通过特朗普账户向美国儿童分配股票，履行了总额可能超过 200 亿美元的承诺。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Elon Musk and SpaceX have begun distributing shares to US children through Trump Accounts, fulfilling a pledge that could amount to more than $20 billion.</p>
+              </details>
+            </article>
+            <article id="item-9349" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:43</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/us-moves-to-boost-refining-by-40-000-barrels-per-day-amid-crunch" target="_blank" rel="noopener noreferrer">美国在紧缩时期将炼油量提高 40,000 桶/日<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/us-moves-to-boost-refining-by-40-000-barrels-per-day-amid-crunch" target="_blank" rel="noopener noreferrer">US Moves to Boost Refining by 40,000 Barrels Per Day Amid Crunch</a>
+
+              <p class="sum-zh">在战争和供应中断给全球能源市场带来压力之际，特朗普政府正将数百万联邦资金投入到美国七家炼油厂，以期使该国的燃料产量增加 4 万桶/日。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>The Trump administration is steering millions in federal funds to seven US refineries in a bid to give a 40,000 barrel-per-day boost to the country’s fuel production as wars and supply disruptions strain global energy markets.</p>
+              </details>
+            </article>
+            <article id="item-9352" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:35</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/trump-plan-expands-childcare-subsidies-for-stay-at-home-parents" target="_blank" rel="noopener noreferrer">特朗普计划扩大对全职父母的儿童保育补贴<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/trump-plan-expands-childcare-subsidies-for-stay-at-home-parents" target="_blank" rel="noopener noreferrer">Trump Plan Expands Childcare Subsidies for Stay-at-Home Parents</a>
+
+              <p class="sum-zh">美国卫生与公众服务部周一宣布，特朗普政府提议允许有全职父母的家庭获得旨在支持低收入在职父母的补贴。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>The Trump administration has proposed allowing families with stay-at-home parents to access subsidies intended to support low-income working parents, the Department of Health and Human Services announced Monday.</p>
+              </details>
+            </article>
+            <article id="item-9354" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>02:00</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/legislation-prohibiting-trading-on-war-death-cleared-for-trump" target="_blank" rel="noopener noreferrer">禁止战争贸易立法，特朗普死亡<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/legislation-prohibiting-trading-on-war-death-cleared-for-trump" target="_blank" rel="noopener noreferrer">Legislation Prohibiting Trading on War, Death Cleared for Trump</a>
+
+              <p class="sum-zh">众议院周一通过了一项措施，阻止 CFTC 允许联邦监管的交易所提供基于战争、恐怖主义、暗杀或个人死亡的预测合约，并将该法案发送给唐纳德·特朗普总统，尽管一些博彩和部落团体警告称，该法案可能会干扰有关体育博彩的大规模法律斗争。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>The House cleared a measure Monday to prevent the CFTC from allowing federally regulated exchanges to offer prediction contracts based on war, terrorism, assassination, or an individual’s death, sending the bill to President Donald Trump even as some gaming and tribal groups warned it could interfere with a sprawling legal fight over sports wagers.</p>
+              </details>
+            </article>
+            <article id="item-9266" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>01:29</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQU1gxeThzMjB0YTBudXpCQUJSU0NsMXctMktmUndvUUwzYUhvbUUzSWdYekVuY0ROdDVGTUJGTFVYOGxVRWZ2cGg3M1JrbVRYc2ZSWnQ1VUZrV2kzb1UzZThIWFVNRGN5QUNQY2F0Z0tEZXhRei16b2gtSkpERHdHUnlrYk1MUXR0akpFNUpZTy1LN2g1ZGNXeFlrRF9BVElsYUJWckcxRU15VjQ?oc=5" target="_blank" rel="noopener noreferrer">万斯寻求摆脱特朗普阴影的努力遭到了年轻右翼的怀疑<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQU1gxeThzMjB0YTBudXpCQUJSU0NsMXctMktmUndvUUwzYUhvbUUzSWdYekVuY0ROdDVGTUJGTFVYOGxVRWZ2cGg3M1JrbVRYc2ZSWnQ1VUZrV2kzb1UzZThIWFVNRGN5QUNQY2F0Z0tEZXhRei16b2gtSkpERHdHUnlrYk1MUXR0akpFNUpZTy1LN2g1ZGNXeFlrRF9BVElsYUJWckcxRU15VjQ?oc=5" target="_blank" rel="noopener noreferrer">Vance's quest to emerge from Trump's shadow meets skepticism on the young right</a>
+
+
+            </article>
+            <article id="item-9323" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:04</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/ukraine-central-bank-interim-chief-vows-continuity-amid-shakeup" target="_blank" rel="noopener noreferrer">乌克兰央行临时行长誓言在改组中保持连续性<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/ukraine-central-bank-interim-chief-vows-continuity-amid-shakeup" target="_blank" rel="noopener noreferrer">Ukraine Central Bank Interim Chief Vows Continuity Amid Shakeup</a>
+
+              <p class="sum-zh">即将上任的乌克兰央行代理行长承诺维护其独立性，因为最新的人事变动引发了对政治干预的担忧。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>The incoming acting governor of the Ukrainian central bank pledged to safeguard its independence as the latest shakeup sparked concerns over political interference.</p>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="cat-sec" data-cat="china">
+          <div class="sec-head">
+            <div class="sec-title-wrap">
+              <h3>🇨🇳 中国相关</h3>
+              <span class="sec-en">CHINA & GREATER CHINA</span>
+            </div>
+            <div class="sec-meta">
+              <span class="sec-count">5 条</span>
+              <span class="sec-arrow">▾</span>
+            </div>
+          </div>
+          <div class="sec-body">
+            <article id="item-9345" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>05:23</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/newsletters/2026-12-21/trump-s-treatment-of-south-korea-and-taiwan-holds-lessons-for-allies" target="_blank" rel="noopener noreferrer">特朗普对待韩国和台湾的做法值得盟友借鉴<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/newsletters/2026-12-21/trump-s-treatment-of-south-korea-and-taiwan-holds-lessons-for-allies" target="_blank" rel="noopener noreferrer">Trump’s Treatment of South Korea and Taiwan Holds Lessons for Allies</a>
+
+              <p class="sum-zh">美国的传统对手似乎比长期合作伙伴更不会引起特朗普的愤怒。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Traditional US adversaries seem to draw less of Trump’s ire than longtime partners.</p>
+              </details>
+            </article>
+            <article id="item-9311" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:35</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/articles/2026-12-21/china-in-talks-to-help-20-billion-financing-for-argentina-lng" target="_blank" rel="noopener noreferrer">中国正在洽谈为阿根廷液化天然气提供 200 亿美元融资<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/articles/2026-12-21/china-in-talks-to-help-20-billion-financing-for-argentina-lng" target="_blank" rel="noopener noreferrer">China in Talks to Help $20 Billion Financing for Argentina LNG</a>
+
+              <p class="sum-zh">中国出口信用保险公司正在洽谈为阿根廷沿海拟议的液化天然气出口设施提供资金，该设施将成为世界上最大的浮动燃料码头之一。</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>China Export & Credit Insurance Corp. is in talks to help fund a proposed liquefied natural gas export facility off the coast of Argentina that would be one of the largest floating fuel terminals in the world.</p>
+              </details>
+            </article>
+            <article id="item-9350" class="item" data-source="bloomberg" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge bbg">彭博</span>
+                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>03:33</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://www.bloomberg.com/news/videos/2026-12-21/house-expects-to-pass-chip-export-control-bill-video" target="_blank" rel="noopener noreferrer">众议院预计将通过芯片出口管制法案<span class="ext">↗</span></a>
+              <a class="title-en" href="https://www.bloomberg.com/news/videos/2026-12-21/house-expects-to-pass-chip-export-control-bill-video" target="_blank" rel="noopener noreferrer">House Expects to Pass Chip Export Control Bill</a>
+
+              <p class="sum-zh">伊利诺伊州民主党众议员 Raja Krishnamoorthi 表示，他预计众议院将通过有关先进人工智能芯片和设备的新出口管制立法，旨在限制中国在围绕英伟达首席执行官黄仁勋的争议后获得该技术，这将减少白宫的自由裁量权。 （来源：彭博社）</p>
+
+              <details class="en-sum">
+                <summary>英文原摘要</summary>
+                <p>Rep. Raja Krishnamoorthi (D-IL) says he expects the House to pass new export control legislation on advanced AI chips and equipment, aimed at limiting China’s access to the technology following the controversy surrounding Nvidia Chief Executive Officer Jensen Huang, and it will lessen the discretion available to the White House. (Source: Bloomberg)</p>
+              </details>
+            </article>
+            <article id="item-9253" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:51</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQU1VWN2t2ZUJqQnk1Y0N1dGIzVzl1eEZQOW9ra1BIdmE5MEhpWllFZFlqVU1XNm9ydVZDWEs1dnNSTnFRU2R5THVEVzFZM0tlaURKbTV0YXV1ejFKTVAwZUt6TGMxNzNROHI0NF9RaVV3ckREanRGY0NSTFBmdWJpanNIOHRhajVxRVB3WGpzNDcxcXRLWDBYZFlReGUwMEtkUGZ6TTVZM0ttUWtDMWdfeUEzZDdTeXJuRlVodGlR?oc=5" target="_blank" rel="noopener noreferrer">专家表示，中国出现的中东呼吸综合征病例不寻常，但并不令人担忧<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQU1VWN2t2ZUJqQnk1Y0N1dGIzVzl1eEZQOW9ra1BIdmE5MEhpWllFZFlqVU1XNm9ydVZDWEs1dnNSTnFRU2R5THVEVzFZM0tlaURKbTV0YXV1ejFKTVAwZUt6TGMxNzNROHI0NF9RaVV3ckREanRGY0NSTFBmdWJpanNIOHRhajVxRVB3WGpzNDcxcXRLWDBYZFlReGUwMEtkUGZ6TTVZM0ttUWtDMWdfeUEzZDdTeXJuRlVodGlR?oc=5" target="_blank" rel="noopener noreferrer">MERS cases in China unusual but not alarming, say experts</a>
+
+
+            </article>
+            <article id="item-9281" class="item" data-source="reuters" data-star="0">
+              <div class="item-meta">
+                <div class="meta-left">
+                  <span class="badge rtr">路透</span>
+<span class="tag-muted">仅标题</span>                </div>
+                <div class="time-pair" title="新闻发布时间（published_at）与入库时间（created_at）">
+                  <span class="t-pub">发布 <b>00:17</b></span>
+                  <span class="t-sep">·</span>
+                  <span class="t-crt">抓取 05:36</span>
+                </div>
+              </div>
+
+              <a class="title-zh" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOWEpSNnhucGgzZHlSTGZkM1RfdjVzWWMycXZ3TjFGSkhTdHBwRm1id1VzVTVvVjlkLWNTM0N0UVZPRV9fTno1TGc0aTV3WGRSQUtmRkZiUFJuWlhVV2xmcTgzck0zNC0yLV9LQ1dmc3JKRHRXT1BOdHJuZHJZSmRqc05OWUVHbXB2UmdQM21MT3NPakh3cG55UWxRZnN2ZFJxTUVqbzZvMUVGSFJGVG9XZkRuWWFYLWdxaEVNelFYYw?oc=5" target="_blank" rel="noopener noreferrer">艾伯维 (AbbVie) 与中国雷诺芬特 (Raynovent) 达成高达 22 亿美元的肥胖药物交易<span class="ext">↗</span></a>
+              <a class="title-en" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOWEpSNnhucGgzZHlSTGZkM1RfdjVzWWMycXZ3TjFGSkhTdHBwRm1id1VzVTVvVjlkLWNTM0N0UVZPRV9fTno1TGc0aTV3WGRSQUtmRkZiUFJuWlhVV2xmcTgzck0zNC0yLV9LQ1dmc3JKRHRXT1BOdHJuZHJZSmRqc05OWUVHbXB2UmdQM21MT3NPakh3cG55UWxRZnN2ZFJxTUVqbzZvMUVGSFJGVG9XZkRuWWFYLWdxaEVNelFYYw?oc=5" target="_blank" rel="noopener noreferrer">AbbVie strikes up to $2.2 billion obesity drug deal with China's Raynovent</a>
+
+
+            </article>
+          </div>
+        </section>
+      <div class="empty-state" id="emptyState">
+        当前筛选条件下暂无匹配新闻，请尝试切换栏目、来源或关闭「仅看要闻」。
+      </div>
+  </main>
+
+  <footer>
+    <div>Market Dispatch（market-dispatch）· 仅采集公开 RSS 元数据，不保存正文 · 仅供个人学习研究</div>
+    <div>
+<a href="../daily/2026-12-21.html">← 12-21</a>    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️ 日间版' : '🌙 夜间版';
+    try { localStorage.setItem('md_theme', t); } catch (e) {}
+  }
+  const savedTheme = (() => { try { return localStorage.getItem('md_theme'); } catch (e) { return null; } })();
+  if (savedTheme === 'dark') applyTheme('dark');
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  const batchToggle = document.getElementById('batchToggle');
+  const batchDrawer = document.getElementById('batchDrawer');
+  if (batchToggle && batchDrawer) {
+    batchToggle.addEventListener('click', () => {
+      const open = batchDrawer.classList.toggle('open');
+      batchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.sec-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const body = head.nextElementSibling;
+      const arrow = head.querySelector('.sec-arrow');
+      const collapsed = body.classList.toggle('collapsed');
+      if (arrow) arrow.textContent = collapsed ? '▸' : '▾';
+    });
+  });
+
+  const state = { cat: 'all', src: 'all', starOnly: false, enExpanded: false };
+  const items = Array.from(document.querySelectorAll('article.item'));
+  const sections = Array.from(document.querySelectorAll('section.cat-sec'));
+  const visibleCountEl = document.getElementById('visibleCount');
+  const emptyState = document.getElementById('emptyState');
+  const resetBtn = document.getElementById('resetBtn');
+  const leadSection = document.getElementById('leadSection');
+
+  function applyFilters() {
+    let shown = 0;
+    sections.forEach(sec => {
+      const secCat = sec.dataset.cat;
+      const catMatch = state.cat === 'all' || state.cat === secCat;
+      let secShown = 0;
+      sec.querySelectorAll('article.item').forEach(item => {
+        const srcMatch = state.src === 'all' || item.dataset.source === state.src;
+        const starMatch = !state.starOnly || item.dataset.star === '1';
+        const visible = catMatch && srcMatch && starMatch;
+        item.style.display = visible ? '' : 'none';
+        if (visible) { secShown++; shown++; }
+      });
+      sec.style.display = (catMatch && secShown > 0) ? '' : 'none';
+    });
+
+    const isFiltered = state.cat !== 'all' || state.src !== 'all' || state.starOnly;
+    if (leadSection) leadSection.style.display = isFiltered ? 'none' : '';
+    if (emptyState) emptyState.classList.toggle('show', items.length > 0 && shown === 0);
+    if (resetBtn) resetBtn.classList.toggle('show', isFiltered);
+    if (visibleCountEl) visibleCountEl.textContent = `显示 ${shown} / ${items.length} 条`;
+  }
+
+  document.querySelectorAll('#catBar .cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#catBar .cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.cat = btn.dataset.cat;
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll('[data-src]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-src]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.src = btn.dataset.src;
+      applyFilters();
+    });
+  });
+
+  const starOnlyBtn = document.getElementById('starOnlyBtn');
+  if (starOnlyBtn) {
+    starOnlyBtn.addEventListener('click', () => {
+      state.starOnly = !state.starOnly;
+      starOnlyBtn.classList.toggle('active', state.starOnly);
+      applyFilters();
+    });
+  }
+
+  document.querySelectorAll('.seg-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-switch button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.body.classList.toggle('zh-only', btn.dataset.lang === 'zh');
+    });
+  });
+
+  const toggleEnSumBtn = document.getElementById('toggleEnSumBtn');
+  if (toggleEnSumBtn) {
+    toggleEnSumBtn.addEventListener('click', () => {
+      state.enExpanded = !state.enExpanded;
+      toggleEnSumBtn.classList.toggle('active', state.enExpanded);
+      toggleEnSumBtn.textContent = state.enExpanded ? '收起英文摘要' : '展开英文摘要';
+      document.querySelectorAll('details.en-sum').forEach(d => {
+        if (d.closest('.untranslated')) return;
+        d.open = state.enExpanded;
+      });
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      state.cat = 'all'; state.src = 'all'; state.starOnly = false;
+      document.querySelectorAll('#catBar .cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      document.querySelectorAll('[data-src]').forEach(b => b.classList.toggle('active', b.dataset.src === 'all'));
+      if (starOnlyBtn) starOnlyBtn.classList.remove('active');
+      applyFilters();
+    });
+  }
+})();
+</script>
+</body>
+</html>
